@@ -22,14 +22,14 @@ scripts/cut-clips.sh /absolute/path/to/OpenPE-Workflow-Demo.mp4
 
 ## Design
 
-The hero and Team share an opaque warm stone-gray background (`#f1efeb`). The rest of the page uses white. Leaf green accents and a low-contrast PCB pattern with distinct power routes, signal traces and pads run throughout the site. The hero fits its two-line title, download link, 16:9 film and open-source technology logos into one viewport on standard displays. Every chapter title has a lede that says what the section shows. On very short viewports it stacks naturally. CHAPTERS in src/content/site.ts owns section order, title numbering and navigation anchors. A monospaced number and short rule sit above each chapter title. Use the tokens in src/index.css.
+The hero and Team share an opaque warm stone-gray background (`#f1efeb`). The rest of the page uses white. Signal E greens and a low-contrast PCB pattern with distinct power routes, signal traces and pads run throughout the site. The hero fits its two-line title, download link, 16:9 film and open-source technology logos into one viewport on standard displays. Every chapter title has a lede that says what the section shows. On very short viewports it stacks naturally. CHAPTERS in src/content/site.ts owns section order, title numbering and navigation anchors. A monospaced number and short rule sit above each chapter title. Use the tokens in src/index.css.
 
 - Ink `#1F2622`, body `#505854`, muted `#7D8781`, hairline `#E3E8E4` and paper `#FAFCF9`.
-- Leaf green `#4BA340` matches the OpenPE mark and product accent. Use `#46943B` for action hover, large green text, icons and focus on light surfaces. Use `#2E742A` for small green text and `#101B13` for text on green actions. Tints are `#E9F4E8` and `#F1F8F0`.
+- Signal green `#77CE51` supplies the product accent and action fill. Use outline green `#47933C` for action hover, large green text, icons and focus on light surfaces. Use `#2E742A` for small green text and `#101B13` for text on green actions. Tints are `#EFF9EA` and `#F4FBF1`.
 - The GitHub navigation link displays the sum of stars across the organization's public repositories. The download action links to the latest desktop release and shows its version in the button.
 - Use `.window` for unframed captures that need a defined edge (radius 20px, hairline border, layered shadow).
 - Motion follows native scroll. The workflow follows normal page flow. Its chapter buttons switch the demonstration and caption in place. The Team map uses transparent PCB geometry with school marks and full names connected to their projected locations, with film-style author credits. Respect prefers-reduced-motion for animation and clip autoplay.
-- Copy the Signal E SVG from the OpenPE product master when the palette changes. Preserve its geometry and charcoal body.
+- Copy the Signal E SVG and generated brand assets from OpenPE when the palette changes. Preserve the mark's geometry and charcoal body.
 
 ## Copy red lines
 

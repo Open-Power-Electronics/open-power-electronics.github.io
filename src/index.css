@@ -14,11 +14,11 @@
   --color-line: #e3e8e4;
   --color-line-strong: #d3dad5;
   --color-paper: #fafcf9;
-  --color-mint: #e9f4e8;
-  --color-mint-2: #f1f8f0;
-  --color-green: #4ba340;
+  --color-mint: #eff9ea;
+  --color-mint-2: #f4fbf1;
+  --color-green: #77ce51;
   --color-green-deep: #2e742a;
-  --color-green-hover: #46943b;
+  --color-green-hover: #47933c;
   --color-on-green: #101b13;
 
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -384,8 +384,9 @@
   }
 
   .download-button {
-    padding-inline: 0.625rem;
-    font-size: 0.8125rem;
+    min-block-size: 2.875rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .download-version {
@@ -480,7 +481,7 @@
 .hero-title {
   display: grid;
   justify-items: center;
-  font-size: min(8.9cqi, calc(1.48rem + 2.9vw), clamp(1.375rem, 7.55svh, 4rem));
+  font-size: min(9.8cqi, calc(1.82rem + 3.75vw), clamp(1.55rem, 9.25svh, 5.15rem));
   font-weight: 780;
   line-height: 1.02;
   letter-spacing: -0.042em;
@@ -562,7 +563,7 @@
 }
 
 .closing-title {
-  font-size: clamp(1.45rem, 7.5cqi, 5.5rem);
+  font-size: clamp(1.6rem, 9.35cqi, 6.9rem);
   line-height: 1.04;
 }
 

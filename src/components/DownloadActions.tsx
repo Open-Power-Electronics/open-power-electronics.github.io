@@ -10,13 +10,13 @@ export function DownloadActions({ version }: { version?: string }) {
     <div className="download-actions">
       <a
         href={version ? `${OPENPE_RELEASES_URL}/tag/${encodeURIComponent(version)}` : OPENPE_RELEASES_URL}
-        className="download-button inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-full bg-green px-3.5 text-sm font-semibold whitespace-nowrap text-on-green transition-colors hover:bg-green-hover motion-reduce:transition-none"
+        className="download-button inline-flex min-h-12 min-w-0 items-center gap-[7px] rounded-full bg-green px-4 text-[15px] font-semibold whitespace-nowrap text-on-green transition-colors hover:bg-green-hover motion-reduce:transition-none"
       >
-        <Download className="size-4 shrink-0" aria-hidden="true" />
+        <Download className="size-[17px] shrink-0" aria-hidden="true" />
         {t.hero.download}
         {version && (
           <span
-            className="download-version max-w-28 truncate border-s border-on-green/30 ps-2 font-mono text-xs font-medium tabular-nums"
+            className="download-version max-w-28 truncate border-s border-on-green/30 ps-2.5 font-mono text-[13px] font-medium tabular-nums"
             title={version}
           >
             <span className="sr-only">{t.hero.latestRelease} </span>
