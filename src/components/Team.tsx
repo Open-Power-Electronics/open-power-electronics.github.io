@@ -38,13 +38,16 @@ function MapRoutes({ activeSchools }: { activeSchools: readonly SchoolId[] }) {
           <feComposite in2="SourceGraphic" operator="in" />
         </filter>
         <filter id="team-logo-crest" colorInterpolationFilters="sRGB">
-          <feColorMatrix type="saturate" values="0" />
-          {/* Ink, midtone green, and warm paper retain the heraldic detail. */}
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues="0.071 0.102 0.259 0.588 0.945" />
-            <feFuncG type="table" tableValues="0.267 0.361 0.494 0.733 0.937" />
-            <feFuncB type="table" tableValues="0.133 0.184 0.314 0.624 0.922" />
+          {/* Map the source luminance into the site's ink and paper while retaining its alpha. */}
+          <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" />
+          <feComponentTransfer result="crest-luminance">
+            <feFuncA type="table" tableValues="0 0.06 0.24 0.65 1" />
           </feComponentTransfer>
+          <feFlood floodColor="var(--circuit-field-color)" result="crest-paper" />
+          <feComposite in="crest-paper" in2="crest-luminance" operator="in" result="crest-light" />
+          <feFlood floodColor="var(--team-signal)" result="crest-ink" />
+          <feBlend in="crest-light" in2="crest-ink" mode="normal" result="crest-tone" />
+          <feComposite in="crest-tone" in2="SourceGraphic" operator="in" />
         </filter>
       </defs>
       <g className="team-traces">
@@ -96,15 +99,7 @@ export function Team() {
         <figure className="team-map" data-scroll-stage="">
           <div className="team-map-graphic">
             <div className="team-map-sheet">
-              <img
-                className="team-map-image"
-                src="/media/team-circuit-map.svg"
-                alt=""
-                width={MAP_SIZE.width}
-                height={MAP_SIZE.height}
-                loading="lazy"
-                decoding="async"
-              />
+              <div className="team-map-image" aria-hidden="true" />
               <MapRoutes activeSchools={activeSchools} />
               <ul className="team-map-labels" role="list" aria-label={team.institutions}>
                 {schoolIds.map((id) => (

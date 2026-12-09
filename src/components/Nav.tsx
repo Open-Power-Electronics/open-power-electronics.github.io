@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react"
-import { Languages, Menu, X } from "lucide-react"
+import { Languages, Menu, Star, X } from "lucide-react"
 import { CHAPTERS, GITHUB_ORG_URL, type Chapter } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
+import { getOrganizationStars } from "@/lib/github.ts"
 import { cn } from "@/lib/utils.ts"
 import { GithubMark, Wordmark } from "./primitives.tsx"
 
@@ -42,7 +43,7 @@ function ChapterLinks({ active, closeMenu }: { active: Chapter | null; closeMenu
         className={cn(
           "whitespace-nowrap font-medium text-ink-2 transition-colors motion-reduce:transition-none",
           closeMenu
-            ? "flex min-h-11 items-center rounded-full px-3 py-2 text-sm hover:bg-paper hover:text-ink aria-[current=location]:bg-mint aria-[current=location]:text-green"
+            ? "flex min-h-11 items-center rounded-full px-3 py-2 text-sm hover:bg-paper hover:text-ink aria-[current=location]:bg-mint aria-[current=location]:text-green-deep"
             : "site-nav-chapter inline-flex min-h-11 items-center rounded-md px-2.5 text-[13px] hover:text-green-deep aria-[current=location]:text-green-deep",
         )}
       >
@@ -53,12 +54,22 @@ function ChapterLinks({ active, closeMenu }: { active: Chapter | null; closeMenu
 }
 
 export function Nav() {
-  const { t, toggle } = useI18n()
+  const { lang, t, toggle } = useI18n()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [stars, setStars] = useState<number>()
   const menu = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const active = useActiveChapter()
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+    getOrganizationStars(signal).then((total) => {
+      if (!signal.aborted) setStars(total)
+    }).catch(() => { /* Keep the organization link available without an unverified total. */ })
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 8)
@@ -99,14 +110,14 @@ export function Nav() {
       data-scrolled={scrolled || undefined}
       data-menu-open={menuOpen || undefined}
     >
-      <nav className="container-page flex h-16 items-center gap-6" aria-label={t.nav.primaryLabel}>
+      <nav className="container-page flex h-16 items-center gap-2 sm:gap-6" aria-label={t.nav.primaryLabel}>
         <a href="#top" className="shrink-0" aria-label="OpenPE">
           <Wordmark />
         </a>
         <ul className="hidden items-center gap-0.5 lg:flex">
           <ChapterLinks active={active} />
         </ul>
-        <div className="ms-auto flex shrink-0 items-center gap-2">
+        <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={toggle}
@@ -118,10 +129,17 @@ export function Nav() {
           </button>
           <a
             href={GITHUB_ORG_URL}
-            className="hidden h-9 items-center gap-2 rounded-full bg-ink px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-ink-2 sm:inline-flex"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-ink-2 sm:gap-2 sm:px-3.5"
           >
-            <GithubMark className="size-4" />
-            {t.nav.github}
+            <GithubMark className="size-4 shrink-0" />
+            <span className="sr-only sm:not-sr-only">{t.nav.github}</span>
+            {stars !== undefined && (
+              <span className="site-nav-stars inline-flex items-center gap-1.5 border-s border-white/25 ps-2 font-mono text-xs font-medium tabular-nums" title={t.nav.organizationStars}>
+                <Star className="size-3 shrink-0 text-green" aria-hidden="true" />
+                <span className="sr-only">{t.nav.organizationStars} </span>
+                {new Intl.NumberFormat(lang).format(stars)}
+              </span>
+            )}
           </a>
           <div
             ref={menu}
@@ -133,13 +151,13 @@ export function Nav() {
             <button
               ref={trigger}
               type="button"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink-2 transition-colors hover:bg-paper aria-expanded:bg-mint aria-expanded:text-green"
+              className="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border border-line bg-white px-2 text-sm font-semibold text-ink-2 transition-colors hover:bg-paper aria-expanded:bg-mint aria-expanded:text-green-deep sm:h-11 sm:px-3"
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMenuOpen((open) => !open)}
             >
               {menuOpen ? <X aria-hidden="true" className="size-4" /> : <Menu aria-hidden="true" className="size-4" />}
-              {t.nav.menu}
+              <span className="sr-only sm:not-sr-only">{t.nav.menu}</span>
             </button>
             <ul id="mobile-navigation" className="site-nav-menu" hidden={!menuOpen}>
               <ChapterLinks active={active} closeMenu={() => setMenuOpen(false)} />

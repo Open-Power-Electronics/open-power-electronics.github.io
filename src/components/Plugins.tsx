@@ -26,7 +26,7 @@ export function Plugins() {
             <figure key={clip} className="window plugin-preview">
               <Clip name={clip} label={name} />
               <figcaption className="flex items-start gap-2.5 border-t border-line px-4 py-3">
-                <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-green" />
+                <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-green-hover" />
                 <div>
                   <h3 className="font-semibold leading-tight text-ink">{name}</h3>
                   <p className="mt-1 text-sm leading-snug text-pretty text-body md:text-[0.9375rem]">{body}</p>
@@ -38,7 +38,7 @@ export function Plugins() {
         <ul className="mt-5 grid gap-4 sm:grid-cols-3 lg:gap-6">
           {entries.map(({ icon: Icon, name, body }) => (
             <li key={name} className="flex items-start gap-2.5 border-t border-line pt-3">
-              <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green" />
+              <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-hover" />
               <div>
                 <h3 className="font-semibold leading-tight text-ink">{name}</h3>
                 <p className="mt-1 text-sm leading-snug text-pretty text-body md:text-[0.9375rem]">{body}</p>

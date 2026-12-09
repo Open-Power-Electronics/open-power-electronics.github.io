@@ -1,6 +1,6 @@
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { Film } from "./Film.tsx"
-import { HeroActions } from "./HeroActions.tsx"
+import { DownloadActions } from "./DownloadActions.tsx"
 import { Wordmark } from "./primitives.tsx"
 
 const foundations = [
@@ -11,7 +11,7 @@ const foundations = [
   { name: "Elmer", icon: "/technology/elmer-mono.png" },
 ] as const
 
-export function Hero() {
+export function Hero({ version }: { version?: string }) {
   const { lang, t } = useI18n()
   const wordSpace = lang === "en" ? " " : ""
 
@@ -28,7 +28,7 @@ export function Hero() {
               <span>{t.hero.titleRole}</span>
             </span>
           </h1>
-          <HeroActions />
+          <DownloadActions version={version} />
         </div>
         <div className="hero-film-stage">
           <Film />

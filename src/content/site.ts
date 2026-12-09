@@ -10,7 +10,7 @@ export const FILM_ID = "film"
 export const CHAPTERS = ["workspace", "workflow", "agents", "plugins", "team"] as const
 export type Chapter = (typeof CHAPTERS)[number]
 
-/** 2x capture of the OpenPE desktop: EMC Flyback in Layout with T1 selected. */
+/** 2x capture of the OpenPE workbench: EMC Flyback in Layout with T1 selected. */
 export const WORKSPACE_SHOT = {
   src: "/media/workspace.webp",
   width: 2960,

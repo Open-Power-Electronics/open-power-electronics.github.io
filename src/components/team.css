@@ -1,9 +1,10 @@
 .team-section {
   --team-foreground: var(--color-ink);
   --team-secondary: var(--color-body);
-  --team-route: #4c6255;
+  --team-route: color-mix(in srgb, var(--color-green-deep) 38%, var(--color-body));
   --team-signal: var(--color-green-deep);
-  --team-pulse: #4b9961;
+  --team-pulse: var(--color-green-hover);
+  --team-map-trace: color-mix(in oklab, var(--color-green-deep) 46%, var(--color-muted));
   --team-rule: var(--circuit-field-line);
 
   border-color: var(--team-rule);
@@ -46,7 +47,8 @@
 }
 
 .team-map-image {
-  filter: saturate(0.35);
+  background-color: var(--team-map-trace);
+  mask: url("/media/team-circuit-map.svg") center / 100% 100% no-repeat;
 }
 
 .team-traces,
@@ -92,7 +94,7 @@
 }
 
 .team-route-halo {
-  fill: var(--color-signal);
+  fill: var(--color-green);
   stroke: none;
   opacity: 0.26;
 }

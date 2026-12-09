@@ -9,10 +9,9 @@ type Term = { name: string; body: string }
 
 export type Content = {
   meta: { title: string }
-  nav: Record<Chapter, string> & { github: string; menu: string; switchLang: string; primaryLabel: string; footerLabel: string }
+  nav: Record<Chapter, string> & { github: string; organizationStars: string; menu: string; switchLang: string; primaryLabel: string; footerLabel: string }
   hero: {
     openSource: string
-    githubStars: string
     latestRelease: string
     foundations: string
     titleMain: string
@@ -50,7 +49,7 @@ export type Content = {
     skill: Plugin
     yours: { name: string; run: string; reset: string; output: string; ready: string }
   }
-  closing: { download: string; source: string; platformsLabel: string }
+  closing: { platformsLabel: string }
   team: {
     title: string
     lede: string
@@ -70,6 +69,7 @@ const en: Content = {
     plugins: "Plugins",
     team: "Team",
     github: "GitHub",
+    organizationStars: "Total stars across public repositories",
     menu: "Menu",
     switchLang: "Switch to Chinese",
     primaryLabel: "Primary navigation",
@@ -77,7 +77,6 @@ const en: Content = {
   },
   hero: {
     openSource: "Open source",
-    githubStars: "GitHub stars",
     latestRelease: "Latest release",
     foundations: "Built with open source",
     titleMain: "AI-Native Workbench",
@@ -100,6 +99,7 @@ const en: Content = {
       { name: "Agent interface", body: "Discuss and request edits." },
       { name: "Design workspace", body: "Open Schematic, Layout, Model or Source." },
       { name: "Properties", body: "Inspect or edit the selection." },
+      { name: "Layout plugins", body: "Open Layout Thermal, Layout Parasitics, EMC Analysis or Power Integrity from the toolbar." },
     ],
   },
   workflow: {
@@ -168,8 +168,6 @@ const en: Content = {
     },
   },
   closing: {
-    download: "Download",
-    source: "View source",
     platformsLabel: "Runs on",
   },
   team: {
@@ -202,6 +200,7 @@ const zh: Content = {
     plugins: "插件",
     team: "团队",
     github: "GitHub",
+    organizationStars: "组织公开仓库星标总数",
     menu: "菜单",
     switchLang: "切换到英文",
     primaryLabel: "主导航",
@@ -209,7 +208,6 @@ const zh: Content = {
   },
   hero: {
     openSource: "开源",
-    githubStars: "GitHub 星标数",
     latestRelease: "最新版本",
     foundations: "基于开源技术",
     titleMain: "AI 原生工作台",
@@ -232,6 +230,7 @@ const zh: Content = {
       { name: "Agent 对话", body: "和 Agent 讨论设计并提出修改请求。" },
       { name: "设计工作区", body: "在原理图、PCB 布局、三维建模和源文件视图间切换。" },
       { name: "属性面板", body: "查看或编辑所选对象。" },
+      { name: "布局插件", body: "从工具栏打开布局热分析、布局寄生参数、EMC 分析或电源完整性。" },
     ],
   },
   workflow: {
@@ -300,8 +299,6 @@ const zh: Content = {
     },
   },
   closing: {
-    download: "下载",
-    source: "查看源代码",
     platformsLabel: "支持系统",
   },
   team: {

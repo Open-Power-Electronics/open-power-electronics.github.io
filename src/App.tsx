@@ -1,6 +1,7 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { I18nProvider, useI18n } from "@/i18n/I18nContext.tsx"
 import type { Lang } from "@/i18n/content.ts"
+import { getLatestAppRelease } from "@/lib/github.ts"
 import { Agents } from "./components/Agents.tsx"
 import { Closing } from "./components/Closing.tsx"
 import { Footer } from "./components/Footer.tsx"
@@ -108,19 +109,30 @@ function useScrollMotion() {
 
 function Page() {
   const { lang } = useI18n()
+  const [version, setVersion] = useState<string>()
   useReveal(lang)
   useScrollMotion()
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+    getLatestAppRelease(signal).then((tag) => {
+      if (!signal.aborted) setVersion(tag)
+    }).catch(() => { /* Download actions still open the release list. */ })
+    return () => controller.abort()
+  }, [])
+
   return (
     <>
       <Nav />
       <main>
-        <Hero />
+        <Hero version={version} />
         <Workspace />
         <Workflow />
         <Agents />
         <Plugins />
         <Team />
-        <Closing />
+        <Closing version={version} />
       </main>
       <Footer />
     </>

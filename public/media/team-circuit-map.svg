@@ -2,10 +2,10 @@
   <!-- Land positions derived from Natural Earth v5.1.2 1:110m land polygons (public domain).
        https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson -->
   <defs>
-    <circle id="via" r="2.15" fill="none" stroke="#648f74" stroke-width="1.05"/>
-    <circle id="point" r="1.65" fill="#648f74"/>
+    <circle id="via" r="2.15" fill="none" stroke="black" stroke-width="1.05"/>
+    <circle id="point" r="1.65" fill="black"/>
   </defs>
-  <g fill="none" stroke="#648f74" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.12">
+  <g fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.12">
     <path opacity="0.56" d="M994 405 980 405 938 363"/>
     <path opacity="0.45" d="M756 97 756 181 770 195 798 195 812 181"/>
     <path opacity="0.74" stroke-width="1.52" d="M434 321 364 391 364 405"/>

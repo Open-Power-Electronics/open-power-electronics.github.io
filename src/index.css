@@ -14,17 +14,19 @@
   --color-line: #e3e8e4;
   --color-line-strong: #d3dad5;
   --color-paper: #fafcf9;
-  --color-mint: #e7f1e9;
-  --color-mint-2: #f1f7f0;
-  --color-green: #206f39;
-  --color-green-deep: #1a5c2f;
-  --color-signal: #88ea5c;
+  --color-mint: #e9f4e8;
+  --color-mint-2: #f1f8f0;
+  --color-green: #4ba340;
+  --color-green-deep: #2e742a;
+  --color-green-hover: #46943b;
+  --color-on-green: #101b13;
 
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @layer base {
   html {
+    --circuit-field-line: #dad6cf;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
@@ -36,7 +38,7 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-signal) 45%, white);
+    background: color-mix(in oklab, var(--color-green) 45%, white);
     color: var(--color-ink);
   }
 
@@ -45,7 +47,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-green);
+    outline: 2px solid var(--color-green-hover);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -80,7 +82,6 @@
 
 .circuit-field {
   --circuit-field-color: #f1efeb;
-  --circuit-field-line: #dad6cf;
   background-color: var(--circuit-field-color);
 }
 
@@ -126,16 +127,16 @@
   .surface {
     @apply rounded-[20px] border border-line bg-white;
     box-shadow:
-      0 1px 2px rgb(16 32 22 / 0.04),
-      0 12px 32px -16px rgb(16 48 26 / 0.12);
+      0 1px 2px color-mix(in srgb, var(--color-ink) 4%, transparent),
+      0 12px 32px -16px color-mix(in srgb, var(--color-green-deep) 12%, transparent);
   }
 
   .window {
     @apply overflow-hidden rounded-[20px] border border-line bg-white;
     box-shadow:
-      0 1px 1px rgb(16 32 22 / 0.04),
-      0 2px 6px rgb(16 32 22 / 0.04),
-      0 32px 80px -32px rgb(16 56 28 / 0.28);
+      0 1px 1px color-mix(in srgb, var(--color-ink) 4%, transparent),
+      0 2px 6px color-mix(in srgb, var(--color-ink) 4%, transparent),
+      0 32px 80px -32px color-mix(in srgb, var(--color-green-deep) 28%, transparent);
   }
 }
 
@@ -154,13 +155,13 @@
   0% {
     box-shadow:
       0 0 0 3px white,
-      0 0 0 3px rgb(136 234 92 / 0.75);
+      0 0 0 3px color-mix(in srgb, var(--color-green) 75%, transparent);
   }
   70%,
   100% {
     box-shadow:
       0 0 0 3px white,
-      0 0 0 16px rgb(136 234 92 / 0);
+      0 0 0 16px transparent;
   }
 }
 
@@ -201,7 +202,7 @@
     animation: none;
     box-shadow:
       0 0 0 3px white,
-      0 0 0 7px rgb(136 234 92 / 0.45);
+      0 0 0 7px color-mix(in srgb, var(--color-green) 45%, transparent);
   }
 
   .reveal-ready [data-reveal] {
@@ -284,7 +285,9 @@
   border: 1px solid var(--color-line);
   border-radius: 1rem;
   background: white;
-  box-shadow: 0 16px 36px -16px rgb(27 59 39 / 0.35), 0 2px 5px rgb(27 59 39 / 0.06);
+  box-shadow:
+    0 16px 36px -16px color-mix(in srgb, var(--color-green-deep) 35%, transparent),
+    0 2px 5px color-mix(in srgb, var(--color-ink) 6%, transparent);
 }
 
 .hero-layout {
@@ -352,43 +355,41 @@
   line-height: 1;
 }
 
-.hero-actions {
-  --hero-actions-gap: clamp(0.5rem, 1.45vw, 1rem);
+.download-actions {
+  --download-actions-gap: clamp(0.5rem, 1.45vw, 1rem);
   display: flex;
   max-inline-size: 100%;
   align-items: center;
   justify-content: center;
-  gap: var(--hero-actions-gap);
+  gap: var(--download-actions-gap);
+}
+
+.hero-copy > .download-actions {
   margin-block-start: clamp(0.625rem, 2.35svh, 1.25rem);
 }
 
-.hero-open-source {
-  padding-inline-start: var(--hero-actions-gap);
+.download-source {
+  padding-inline-start: var(--download-actions-gap);
   border-inline-start: 1px solid var(--circuit-field-line);
 }
 
 @media (width < 30rem) {
-  .hero-actions {
-    --hero-actions-gap: 0.375rem;
+  .download-actions {
+    --download-actions-gap: 0.375rem;
   }
 
-  .hero-download,
-  .hero-open-source {
+  .download-button,
+  .download-source {
     gap: 0.25rem;
   }
 
-  .hero-download {
+  .download-button {
     padding-inline: 0.625rem;
     font-size: 0.8125rem;
   }
 
-  .hero-release-tag,
-  .hero-star-count {
-    padding-inline: 0.25rem;
-  }
-
-  .hero-star-count {
-    margin-inline-start: 0;
+  .download-version {
+    padding-inline-start: 0.375rem;
   }
 }
 
@@ -398,7 +399,7 @@
     padding-block: 0.5rem;
   }
 
-  .hero-download {
+  .download-button {
     min-block-size: 2.5rem;
   }
 }
@@ -523,7 +524,7 @@
 }
 
 .hero-title-accent {
-  color: var(--color-green);
+  color: var(--color-green-hover);
   font-weight: 750;
 }
 
@@ -584,7 +585,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  color: var(--color-green);
+  color: var(--color-green-deep);
   font-family: var(--font-mono);
   font-size: 0.875rem;
   font-weight: 650;
@@ -680,7 +681,7 @@
 
 .workflow-controls button:hover,
 .workflow-controls button[aria-current] {
-  border-color: var(--color-green);
+  border-color: var(--color-green-hover);
   color: var(--color-green-deep);
   background-color: var(--color-mint-2);
 }

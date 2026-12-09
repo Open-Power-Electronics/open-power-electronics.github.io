@@ -9,10 +9,11 @@ import { ChapterSection, SectionHeader } from "./primitives.tsx"
  * Each tooltip direction is fixed so the card stays inside the image at every width.
  */
 const CALLOUTS = [
-  { letter: "A", x: 13, y: 11, tip: "top-full left-0 mt-3.5" },
-  { letter: "B", x: 18.5, y: 87.5, tip: "bottom-full left-0 mb-3.5" },
-  { letter: "C", x: 53.5, y: 11, tip: "top-full left-1/2 mt-3.5 -translate-x-1/2" },
-  { letter: "D", x: 90, y: 15, tip: "right-full top-0 mr-3.5" },
+  { letter: "A", x: 13.2, y: 7.8, tip: "top-full left-0 mt-3.5" },
+  { letter: "B", x: 17.8, y: 90.2, tip: "bottom-full left-0 mb-3.5" },
+  { letter: "C", x: 52, y: 7.8, tip: "top-full left-1/2 mt-3.5 -translate-x-1/2" },
+  { letter: "D", x: 90, y: 12.1, tip: "right-full top-0 mr-3.5" },
+  { letter: "E", x: 73.8, y: 17.4, tip: "top-full right-0 mt-3.5" },
 ] as const
 
 function useCalloutDismissal(open: number | null, close: () => void) {
@@ -84,7 +85,7 @@ export function Workspace() {
                     type="button"
                     aria-label={part.name}
                     aria-describedby={tipId}
-                    className="beacon grid size-6 place-items-center rounded-full bg-green font-mono text-[11px] font-semibold text-white md:size-7 md:text-[12.5px]"
+                    className="beacon grid size-6 place-items-center rounded-full bg-green font-mono text-[11px] font-semibold text-on-green md:size-7 md:text-[12.5px]"
                     style={{ "--beacon-delay": `${index * 0.35}s` } as CSSProperties}
                     onPointerDown={(event) => {
                       pointerType.current = event.pointerType

@@ -35,7 +35,7 @@ export function Agents() {
             </li>
           ))}
           <li
-            className={`${tile} border-dashed border-green/35 bg-mint-2 text-green`}
+            className={`${tile} border-dashed border-green/35 bg-mint-2 text-green-deep`}
             data-reveal
             style={revealDelay(providers.length * 0.065)}
           >

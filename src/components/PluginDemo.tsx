@@ -17,13 +17,13 @@ export function PluginDemo() {
     <article className="surface mt-6 overflow-hidden" aria-labelledby="custom-plugin-title">
       <header className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-2.5">
-          <Puzzle aria-hidden="true" className="size-4 shrink-0 text-green" />
+          <Puzzle aria-hidden="true" className="size-4 shrink-0 text-green-hover" />
           <h3 id="custom-plugin-title" className="text-lg font-semibold text-ink">{demo.name}</h3>
         </div>
         <button
           type="button"
           aria-controls="custom-plugin-output"
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-green px-3 text-sm font-semibold text-white transition-colors hover:bg-green-deep"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-green px-3 text-sm font-semibold text-on-green transition-colors hover:bg-green-hover"
           onClick={() => setCount(hasResult ? null : sampleProject.schematic.components.length)}
         >
           <ActionIcon aria-hidden="true" className="size-4" />
