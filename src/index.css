@@ -290,47 +290,48 @@
     0 2px 5px color-mix(in srgb, var(--color-ink) 6%, transparent);
 }
 
+.hero-section {
+  display: grid;
+  min-block-size: 100svh;
+}
+
 .hero-layout {
+  --hero-block-inset: clamp(0.75rem, 2.25svh, 1.75rem);
   display: flex;
   max-inline-size: 74rem;
   flex-direction: column;
-  justify-content: safe center;
   gap: clamp(0.625rem, 1.9svh, 1.5rem);
-  padding-block: clamp(0.75rem, 2.25svh, 1.75rem);
+  padding-block: var(--hero-block-inset) calc(var(--hero-block-inset) + 0.75rem);
 }
 
 .hero-film-stage {
   display: grid;
   align-items: center;
+  margin-block-end: auto;
 }
 
 @supports (container-type: size) and (width: 100cqb) and (height: 100svh) {
-  @media (height >= 22.5rem) {
-    .hero-section {
-      display: grid;
-      block-size: 100svh;
-      grid-template-rows: minmax(0, 1fr);
-    }
+  .hero-layout {
+    container-type: inline-size;
+  }
 
-    .hero-layout {
-      container-type: inline-size;
-    }
+  /* Fit the film in the remaining height, with room for its play control. */
+  .hero-film-stage {
+    --film-full-height: calc(100cqi * 9 / 16);
+    container-type: size;
+    flex: 1 1 0;
+    min-block-size: min(5.5rem, var(--film-full-height));
+    max-block-size: var(--film-full-height);
+  }
 
-    /* The film starts at its full-width 16:9 height and shrinks to fit. */
-    .hero-film-stage {
-      container-type: size;
-      flex: 0 1 calc(100cqi * 9 / 16);
-      min-block-size: 0;
-    }
-
-    .hero-film-stage > #film {
-      max-inline-size: calc(100cqb * 16 / 9);
-    }
+  .hero-film-stage > #film {
+    max-inline-size: calc(100cqb * 16 / 9);
   }
 }
 
 @media (width < 40rem) {
   .hero-layout {
+    padding-block-start: clamp(1.5rem, 5svh, 2.5rem);
     padding-inline: clamp(1rem, 5vw, 1.5rem);
   }
 }
@@ -338,11 +339,12 @@
 .hero-copy {
   container-type: inline-size;
   flex: none;
+  margin-block-start: auto;
 }
 
 .hero-brand {
   --hero-brand-size: clamp(2rem, min(5.8vw, 7.65svh), 3.7rem);
-  margin-block-end: clamp(0.5rem, 3svh, 2rem);
+  margin-block-end: clamp(0.625rem, 2.45svh, 1.5rem);
 }
 
 .hero-brand > img {
@@ -365,7 +367,7 @@
 }
 
 .hero-copy > .download-actions {
-  margin-block-start: clamp(0.625rem, 2.35svh, 1.25rem);
+  margin-block-start: clamp(0.75rem, 2.65svh, 1.5rem);
 }
 
 .download-source {
@@ -481,9 +483,10 @@
 .hero-title {
   display: grid;
   justify-items: center;
-  font-size: min(9.8cqi, calc(1.82rem + 3.75vw), clamp(1.55rem, 9.25svh, 5.15rem));
-  font-weight: 780;
-  line-height: 1.02;
+  row-gap: 0.12em;
+  font-size: min(6.6cqi, calc(1.37rem + 2.85vw), clamp(1.25rem, 7.15svh, 4.1rem));
+  font-weight: 760;
+  line-height: 1.04;
   letter-spacing: -0.042em;
 }
 
@@ -497,27 +500,17 @@
 }
 
 .hero-title-main {
-  font-size: 0.92em;
+  position: relative;
 }
 
 .hero-title-audience {
-  position: relative;
-  margin-block-start: 0.18em;
   color: var(--color-ink-2);
-  font-size: min(0.69em, 7.1cqi);
-  font-weight: 660;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-}
-
-.hero-title-audience:lang(zh) {
-  letter-spacing: normal;
+  font-weight: 620;
 }
 
 .hero-title-for {
   color: var(--color-body);
-  font-size: 0.82em;
-  font-weight: 560;
+  font-weight: 520;
 }
 
 .hero-title-for:lang(zh) {
@@ -526,16 +519,16 @@
 
 .hero-title-accent {
   color: var(--color-green-hover);
-  font-weight: 750;
+  font-weight: 760;
 }
 
-@media (width >= 42rem) {
-  .hero-title-audience::before,
-  .hero-title-audience::after {
-    --trace: color-mix(in oklab, var(--color-green) 46%, var(--circuit-field-color));
+@media (width >= 42rem) and (forced-colors: none) {
+  .hero-title-main::before,
+  .hero-title-main::after {
+    --trace: color-mix(in oklab, var(--color-green-hover) 42%, var(--circuit-field-color));
     position: absolute;
     inset-block-start: 50%;
-    inline-size: clamp(1.25rem, 3vw, 2.75rem);
+    inline-size: clamp(1.5rem, 3.5vw, 3.25rem);
     block-size: 6px;
     translate: 0 -50%;
     background:
@@ -544,12 +537,12 @@
     content: "";
   }
 
-  .hero-title-audience::before {
-    inset-inline-end: calc(100% + 0.44em);
+  .hero-title-main::before {
+    inset-inline-end: calc(100% + 0.52em);
   }
 
-  .hero-title-audience::after {
-    inset-inline-start: calc(100% + 0.44em);
+  .hero-title-main::after {
+    inset-inline-start: calc(100% + 0.52em);
     rotate: 180deg;
   }
 }
