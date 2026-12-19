@@ -13,7 +13,14 @@ const foundations = [
 
 export function Hero({ version }: { version?: string }) {
   const { lang, t } = useI18n()
-  const wordSpace = lang === "en" ? " " : ""
+  const workbench = <span className="hero-title-main">{t.hero.titleMain}</span>
+  const audience = (
+    <span className="hero-title-audience">
+      {t.hero.titleFor && <span className="hero-title-for">{t.hero.titleFor} </span>}
+      <span className="hero-title-accent">{t.hero.titleDomain}</span>
+      {lang === "en" && " "}{t.hero.titleRole}
+    </span>
+  )
 
   return (
     <section id="top" className="circuit-field hero-section relative pt-16">
@@ -21,12 +28,7 @@ export function Hero({ version }: { version?: string }) {
         <div className="hero-copy flex min-w-0 flex-col items-center text-center">
           <Wordmark className="hero-brand rise" />
           <h1 className="display hero-title rise" style={{ animationDelay: "0.12s" }}>
-            <span className="hero-title-main">{t.hero.titleMain}</span>{" "}
-            <span className="hero-title-audience">
-              <span className="hero-title-for">{t.hero.titleFor}</span>{wordSpace}
-              <span className="hero-title-accent">{t.hero.titleDomain}</span>{wordSpace}
-              <span>{t.hero.titleRole}</span>
-            </span>
+            {lang === "zh" ? <>{audience} {workbench}</> : <>{workbench} {audience}</>}
           </h1>
           <DownloadActions version={version} />
         </div>

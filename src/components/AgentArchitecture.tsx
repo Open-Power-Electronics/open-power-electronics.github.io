@@ -1,6 +1,7 @@
 import { Bot, Network, Puzzle, UserRound } from "lucide-react"
 import { useId, type CSSProperties } from "react"
 import { useI18n } from "@/i18n/I18nContext.tsx"
+import { Phrases } from "./primitives.tsx"
 import "./agent-architecture.css"
 
 const tracePaths = {
@@ -45,7 +46,7 @@ export function AgentArchitecture() {
       data-scroll-stage="architecture"
     >
       <figcaption id="agent-architecture-title" className="agent-architecture-title">{title}</figcaption>
-      <p id="agent-architecture-description" className="agent-architecture-description text-pretty">{description}</p>
+      <p id="agent-architecture-description" className="agent-architecture-description text-pretty"><Phrases>{description}</Phrases></p>
       <div className="agent-architecture-flow">
         <div className="architecture-node architecture-actor architecture-agent">
           <Bot aria-hidden="true" />
@@ -76,14 +77,14 @@ export function AgentArchitecture() {
             </svg>
             {core.name}
           </strong>
-          <span className="architecture-node-detail">{core.body}</span>
+          <span className="architecture-node-detail"><Phrases>{core.body}</Phrases></span>
         </div>
         <div className="architecture-node architecture-output architecture-plugins">
           <strong className="architecture-module-label">
             <Puzzle aria-hidden="true" />
             {plugins.name}
           </strong>
-          <span className="architecture-node-detail">{plugins.body}</span>
+          <span className="architecture-node-detail"><Phrases>{plugins.body}</Phrases></span>
         </div>
       </div>
     </figure>

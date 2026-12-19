@@ -3,7 +3,7 @@ import { CircuitBoard, createLucideIcon } from "lucide-react"
 import { WORKFLOW_CLIP_SIZE } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { Clip } from "./Clip.tsx"
-import { ChapterSection, SectionHeader } from "./primitives.tsx"
+import { ChapterSection, Phrases, SectionHeader } from "./primitives.tsx"
 
 // Match the OpenPE editor and the film chapter rail.
 const SchematicIcon = createLucideIcon("Schematic", [
@@ -44,7 +44,7 @@ export function Workflow() {
               </div>
             ))}
           </div>
-          <p className="workflow-caption text-pretty" aria-live="polite">{w.steps[active].caption}</p>
+          <p className="workflow-caption text-pretty" aria-live="polite"><Phrases>{w.steps[active].caption}</Phrases></p>
           <ol className="workflow-controls" aria-label={w.title}>
             {workflowSteps.map(({ clip, icon: Icon }, index) => (
               <li key={clip}>

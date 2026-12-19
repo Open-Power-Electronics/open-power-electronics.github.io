@@ -2,18 +2,18 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } f
 import { WORKSPACE_SHOT } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { cn } from "@/lib/utils.ts"
-import { ChapterSection, SectionHeader } from "./primitives.tsx"
+import { ChapterSection, Phrases, SectionHeader } from "./primitives.tsx"
 
 /**
  * Callout anchors as percentages of WORKSPACE_SHOT, in the order of `workspace.parts`.
  * Each tooltip direction is fixed so the card stays inside the image at every width.
  */
 const CALLOUTS = [
-  { letter: "A", x: 13.2, y: 7.8, tip: "top-full left-0 mt-3.5" },
+  { letter: "A", x: 13.2, y: 11, tip: "top-full left-0 mt-3.5" },
   { letter: "B", x: 17.8, y: 90.2, tip: "bottom-full left-0 mb-3.5" },
-  { letter: "C", x: 52, y: 7.8, tip: "top-full left-1/2 mt-3.5 -translate-x-1/2" },
-  { letter: "D", x: 90, y: 12.1, tip: "right-full top-0 mr-3.5" },
-  { letter: "E", x: 73.8, y: 17.4, tip: "top-full right-0 mt-3.5" },
+  { letter: "C", x: 66.5, y: 11, tip: "top-full left-1/2 mt-3.5 -translate-x-1/2" },
+  { letter: "D", x: 91, y: 15.1, tip: "right-full top-0 mr-3.5" },
+  { letter: "E", x: 73.8, y: 21, tip: "top-full right-0 mt-3.5" },
 ] as const
 
 function useCalloutDismissal(open: number | null, close: () => void) {
@@ -113,7 +113,7 @@ export function Workspace() {
                     )}
                   >
                     <p className="text-[15px] leading-6 font-semibold tracking-[-0.015em] text-ink">{part.name}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-body">{part.body}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-body"><Phrases>{part.body}</Phrases></p>
                   </div>
                 </div>
               )

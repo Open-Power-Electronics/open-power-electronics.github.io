@@ -8,7 +8,7 @@ const providers = [
   { name: "Claude Code", icon: "/agents/claude-code.svg" },
   { name: "DeepSeek Harness", icon: "/agents/deepseek-harness.svg" },
   { name: "Pi", icon: "/agents/pi.svg" },
-  { name: "Cursor", icon: "/agents/cursor.svg" },
+  { name: "Antigravity", icon: "/agents/antigravity-color.svg" },
 ] as const
 
 const tile = "flex min-w-0 items-center justify-center gap-2 rounded-xl border px-2 py-3 text-center text-[14px] font-semibold tracking-[-0.012em] sm:gap-2.5 max-[420px]:flex-col max-[380px]:px-1.5 max-[380px]:text-[13px]"

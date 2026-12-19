@@ -226,8 +226,9 @@
   align-items: baseline;
   justify-content: center;
   gap: 0.22rem 0.5em;
-  color: var(--team-secondary);
-  font-size: clamp(0.79rem, 1.55cqi, 0.94rem);
+  color: var(--team-foreground);
+  font-size: clamp(0.8125rem, 1.5cqi, 0.9375rem);
+  font-weight: 500;
   line-height: 1.55;
 }
 
@@ -257,15 +258,30 @@
 
 .team-credit-affiliations {
   display: grid;
-  margin-block-start: 0.35rem;
-  color: var(--team-secondary);
+  margin-block-start: clamp(0.875rem, 2cqi, 1.125rem);
+  color: color-mix(in srgb, var(--team-secondary) 75%, var(--color-muted));
   font-size: clamp(0.75rem, 1.3cqi, 0.8125rem);
-  line-height: 1.4;
+  line-height: 1.5;
   text-wrap: balance;
 }
 
 .team-credit-affiliations > span {
   grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+  gap: 0.375rem 1.5rem;
+}
+
+.team-credit-school {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.team-credit-school svg {
+  flex: none;
+  color: var(--team-signal);
 }
 
 .team-credit-affiliations > span:not([data-visible]) {

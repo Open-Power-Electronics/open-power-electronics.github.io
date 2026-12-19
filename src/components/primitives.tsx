@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react"
 import { CHAPTERS, type Chapter } from "@/content/site.ts"
+import type { Prose } from "@/i18n/content.ts"
 import { cn } from "@/lib/utils.ts"
 
 export function ChapterSection({ chapter, className, children }: { chapter: Chapter; className?: string; children: ReactNode }) {
@@ -10,6 +11,13 @@ export function ChapterSection({ chapter, className, children }: { chapter: Chap
   )
 }
 
+export function Phrases({ children }: { children: Prose }) {
+  if (typeof children === "string") return children
+  return children.map((phrase, index) => (
+    <span key={index} className="inline-block max-w-full whitespace-pre-wrap">{phrase}</span>
+  ))
+}
+
 export function SectionHeader({
   chapter,
   title,
@@ -18,7 +26,7 @@ export function SectionHeader({
 }: {
   chapter: Chapter
   title: string
-  lede?: ReactNode
+  lede: Prose
   className?: string
 }) {
   const number = String(CHAPTERS.indexOf(chapter) + 1).padStart(2, "0")
@@ -27,7 +35,7 @@ export function SectionHeader({
     <header data-reveal className={cn("chapter-heading max-w-[980px]", className)}>
       <span className="chapter-index" aria-hidden="true">{number}</span>
       <h2 id={chapter + "-heading"} className="heading chapter-title text-balance">{title}</h2>
-      {lede !== undefined && <p className="chapter-lede lede max-w-[960px] text-pretty">{lede}</p>}
+      <p className="chapter-lede lede max-w-[960px] text-pretty"><Phrases>{lede}</Phrases></p>
     </header>
   )
 }

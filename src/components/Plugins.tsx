@@ -1,7 +1,7 @@
 import { Activity, BookOpen, Spline, Thermometer, Waves } from "lucide-react"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { Clip } from "./Clip.tsx"
-import { ChapterSection, SectionHeader } from "./primitives.tsx"
+import { ChapterSection, Phrases, SectionHeader } from "./primitives.tsx"
 import { PluginDemo } from "./PluginDemo.tsx"
 
 export function Plugins() {
@@ -29,7 +29,7 @@ export function Plugins() {
                 <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-green-hover" />
                 <div>
                   <h3 className="font-semibold leading-tight text-ink">{name}</h3>
-                  <p className="mt-1 text-sm leading-snug text-pretty text-body md:text-[0.9375rem]">{body}</p>
+                  <p className="mt-1 text-sm leading-snug text-pretty text-body md:text-[0.9375rem]"><Phrases>{body}</Phrases></p>
                 </div>
               </figcaption>
             </figure>
@@ -41,7 +41,7 @@ export function Plugins() {
               <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-hover" />
               <div>
                 <h3 className="font-semibold leading-tight text-ink">{name}</h3>
-                <p className="mt-1 text-sm leading-snug text-pretty text-body md:text-[0.9375rem]">{body}</p>
+                <p className="mt-1 text-sm leading-snug text-pretty text-body md:text-[0.9375rem]"><Phrases>{body}</Phrases></p>
               </div>
             </li>
           ))}

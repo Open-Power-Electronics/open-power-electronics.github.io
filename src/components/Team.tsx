@@ -1,3 +1,4 @@
+import { Landmark } from "lucide-react"
 import { useId, useState, type CSSProperties, type PointerEvent } from "react"
 import { MAP_SIZE, schools, teamMembers, type SchoolId, type TeamMember } from "@/content/team.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
@@ -155,7 +156,12 @@ export function Team() {
                   id={`${affiliationId}-${index}`}
                   data-visible={activeMember === member || undefined}
                 >
-                  {member.schools.map((id) => team.schoolNames[id].join(lang === "zh" ? "" : " ")).join(" · ")}
+                  {member.schools.map((id) => (
+                    <span className="team-credit-school" key={id}>
+                      <Landmark aria-hidden="true" size={15} strokeWidth={1.6} />
+                      <span>{team.schoolNames[id].join(lang === "zh" ? "" : " ")}</span>
+                    </span>
+                  ))}
                 </span>
               ))}
             </div>

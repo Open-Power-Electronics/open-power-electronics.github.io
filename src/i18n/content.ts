@@ -2,10 +2,12 @@ import type { Chapter } from "@/content/site.ts"
 import type { SchoolId } from "@/content/team.ts"
 
 export type Lang = "en" | "zh"
+const licenseId = "Apache-2.0"
 
-type Step = { chapter: string; caption: string }
-type Plugin = { name: string; body: string }
-type Term = { name: string; body: string }
+// Group phrases when a line break inside a term would change how the copy reads.
+export type Prose = string | readonly string[]
+type Step = { chapter: string; caption: Prose }
+type Term = { name: string; body: Prose }
 
 export type Content = {
   meta: { title: string }
@@ -15,21 +17,21 @@ export type Content = {
     latestRelease: string
     foundations: string
     titleMain: string
-    titleFor: string
+    titleFor?: string
     titleDomain: string
     titleRole: string
     download: string
   }
   film: { title: string; caption: string; play: string }
-  workspace: { title: string; lede: string; imageAlt: string; parts: readonly Term[] }
-  workflow: { title: string; lede: string; steps: readonly Step[] }
+  workspace: { title: string; lede: Prose; imageAlt: string; parts: readonly Term[] }
+  workflow: { title: string; lede: Prose; steps: readonly Step[] }
   agents: {
     title: string
-    lede: string
+    lede: Prose
     more: string
     architecture: {
       title: string
-      description: string
+      description: Prose
       agent: string
       human: string
       context: string
@@ -41,18 +43,18 @@ export type Content = {
   }
   plugins: {
     title: string
-    lede: string
-    thermal: Plugin
-    spice: Plugin
-    emc: Plugin
-    parasitics: Plugin
-    skill: Plugin
-    yours: { name: string; run: string; reset: string; output: string; ready: string }
+    lede: Prose
+    thermal: Term
+    spice: Term
+    emc: Term
+    parasitics: Term
+    skill: Term
+    yours: { name: string; run: string; reset: string }
   }
   closing: { platformsLabel: string }
   team: {
     title: string
-    lede: string
+    lede: Prose
     core: string
     institutions: string
     schoolNames: Record<SchoolId, readonly [string, string]>
@@ -76,7 +78,7 @@ const en: Content = {
     footerLabel: "Footer navigation",
   },
   hero: {
-    openSource: "Open source",
+    openSource: "Open Source",
     latestRelease: "Latest release",
     foundations: "Built with open source",
     titleMain: "AI-Native Workbench",
@@ -122,7 +124,7 @@ const en: Content = {
   },
   agents: {
     title: "Work with your local Agent",
-    lede: "Use your existing agent on the open project, with access set by its mode. Native KiCad files stay on your device. Your chosen AI provider receives the prompts and context you send.",
+    lede: "The mode sets agent permissions. Your AI provider receives the prompts and context you send.",
     more: "More Agents",
     architecture: {
       title: "OpenPE architecture",
@@ -132,8 +134,8 @@ const en: Content = {
       context: "Context Management",
       gui: "GUI",
       api: "Uniform API",
-      core: { name: "Core", body: "Schematic · PCB · Model" },
-      plugins: { name: "Plugins", body: "Analysis and extensions" },
+      core: { name: "Core", body: "Electronic design automation" },
+      plugins: { name: "Plugins", body: "Physics-based design verification" },
     },
   },
   plugins: {
@@ -149,7 +151,7 @@ const en: Content = {
     },
     emc: {
       name: "EMC Analysis",
-      body: "Review PCB geometry for EMC risks. A design review, not a compliance test.",
+      body: "Review PCB geometry for EMC risks.",
     },
     parasitics: {
       name: "Layout Parasitics",
@@ -163,8 +165,6 @@ const en: Content = {
       name: "Your plugin",
       run: "Run",
       reset: "Reset",
-      output: "Sample output",
-      ready: "Run to count parts.",
     },
   },
   closing: {
@@ -185,14 +185,14 @@ const en: Content = {
     },
   },
   footer: {
-    license: "Apache-2.0 · © 2026 OpenPE contributors",
+    license: `${licenseId} · © 2026 OpenPE contributors`,
     talentLab: "Westlake University TalentLab",
     tueEes: "TU/e Electrical Energy Systems",
   },
 }
 
 const zh: Content = {
-  meta: { title: "OpenPE · 面向电力电子工程师的 AI 原生工作台" },
+  meta: { title: "OpenPE · 电力电子工程师的 AI-Native 工作台" },
   nav: {
     workspace: "工作区",
     workflow: "工作流",
@@ -210,10 +210,9 @@ const zh: Content = {
     openSource: "开源",
     latestRelease: "最新版本",
     foundations: "基于开源技术",
-    titleMain: "AI 原生工作台",
-    titleFor: "面向",
+    titleMain: "AI-Native 工作台",
     titleDomain: "电力电子",
-    titleRole: "工程师",
+    titleRole: "工程师的",
     download: "下载",
   },
   film: {
@@ -223,79 +222,98 @@ const zh: Content = {
   },
   workspace: {
     title: "与 Agent 协作设计",
-    lede: "左侧是 agent 对话，右侧是可编辑的设计：原理图、PCB 布局、三维模型和 KiCad 原生源文件。点击标记查看各区域的用途。",
+    lede: [
+      "在左侧与 Agent 对话，",
+      "在右侧编辑原理图、",
+      "PCB 布局、",
+      "三维模型和 KiCad 源文件。",
+      "点击图中标记，",
+      "了解各区域的用途。",
+    ],
     imageAlt: "OpenPE 桌面端的 EMC Flyback PCB 布局，已选中变压器 T1",
     parts: [
       { name: "会话管理", body: "切换对话。" },
-      { name: "Agent 对话", body: "和 Agent 讨论设计并提出修改请求。" },
-      { name: "设计工作区", body: "在原理图、PCB 布局、三维建模和源文件视图间切换。" },
+      { name: "Agent 对话", body: ["和 Agent 讨论设计，", "提出修改请求。"] },
+      { name: "设计工作区", body: ["切换视图，", "查看原理图、", "PCB 布局、", "三维模型和源文件。"] },
       { name: "属性面板", body: "查看或编辑所选对象。" },
-      { name: "布局插件", body: "从工具栏打开布局热分析、布局寄生参数、EMC 分析或电源完整性。" },
+      { name: "布局插件", body: ["从工具栏打开热分析、", "寄生参数提取、", "EMC 分析", "或电源完整性分析。"] },
     ],
   },
   workflow: {
     title: "从原理图到外壳",
-    lede: "同一个工程，从电路一直做到外壳。每一步都可以自己动手，也可以交给 agent。",
+    lede: ["从电路设计到外壳建模，", "都在同一个工程里完成。", "每一步都可以自己动手，", "也可以请 Agent 协助。"],
     steps: [
       {
         chapter: "原理图",
-        caption: "agent 运行 ngspice 瞬态仿真，调整 R15，直到 VOUT 落在 ±1% 以内。",
+        caption: ["Agent 运行 ngspice 瞬态仿真，", "调整 R15，", "将 VOUT 误差控制在 ±1% 以内。"],
       },
       {
         chapter: "PCB 布局",
-        caption: "放置一组元件，再圈出区域、写下批注发给 agent。",
+        caption: ["放好一组元件后，", "圈出需要调整的区域，", "写下批注发给 Agent。"],
       },
       {
         chapter: "外壳建模",
-        caption: "按尺寸为外壳建模，再在对话中细化立柱、侧壁和盖板。",
+        caption: ["按尺寸建立外壳模型，", "再与 Agent 讨论如何调整", "立柱、侧壁和盖板。"],
       },
     ],
   },
   agents: {
     title: "与本地 Agent 协作",
-    lede: "在当前工程中使用已有的 Agent，权限由接入模式决定。工程以 KiCad 原生文件保存在本机。你发送的提示词和上下文会传给所选的 AI 服务商。",
+    lede: [
+      "Agent 在工程中的操作权限",
+      "取决于接入模式。",
+      "你选择的 AI 服务商",
+      "会收到你发送的提示词和上下文。",
+    ],
     more: "更多 Agent",
     architecture: {
       title: "OpenPE 架构",
-      description: "图形界面向 Agent 提供工程上下文，两者通过统一 API 调用核心与插件。",
+      description: ["图形界面向 Agent 提供工程上下文，", "两者通过统一 API 调用核心与插件。"],
       agent: "Agent",
       human: "用户",
       context: "上下文管理",
       gui: "图形界面",
       api: "统一 API",
-      core: { name: "核心", body: "原理图、PCB 布局与建模" },
-      plugins: { name: "插件", body: "分析工具与扩展" },
+      core: { name: "核心", body: ["驱动电子设计", "自动化"] },
+      plugins: { name: "插件", body: ["以物理仿真", "验证设计"] },
     },
   },
   plugins: {
     title: "扩展工作台",
-    lede: "内置五个插件：PCB 温度、寄生参数、SPICE 仿真、EMC 几何审查和电力电子布局指导。你也可以用 JavaScript 编写自己的插件。",
+    lede: [
+      "内置五款插件，支持 ",
+      "PCB 温度分析、",
+      "寄生参数提取、",
+      "SPICE 仿真、",
+      "EMC 几何审查",
+      "和电力电子布局指导。",
+      "你也可以用 JavaScript ",
+      "编写自己的插件。",
+    ],
     thermal: {
       name: "Layout Thermal",
-      body: "用 Gmsh 和 Elmer 计算 PCB 温度分布。",
+      body: ["用 Gmsh 和 Elmer ", "计算 PCB 温度分布。"],
     },
     spice: {
       name: "SPICE Simulation",
-      body: "基于原理图进行瞬态仿真。",
+      body: ["基于原理图", "进行瞬态仿真。"],
     },
     emc: {
       name: "EMC Analysis",
-      body: "根据 PCB 几何结构检查潜在的 EMC 风险。这是设计审查，不是合规测试。",
+      body: ["审查 PCB 几何结构，", "排查 EMC 风险。"],
     },
     parasitics: {
       name: "Layout Parasitics",
-      body: "提取两个焊盘之间的直流电阻和部分电感。",
+      body: ["提取两个焊盘之间的", "直流电阻和部分电感。"],
     },
     skill: {
       name: "PE Layout Skill",
-      body: "指导电力电子 PCB 设计与审查。",
+      body: ["为电力电子 PCB ", "设计和审查提供指导。"],
     },
     yours: {
       name: "自定义插件",
       run: "运行",
       reset: "重置",
-      output: "示例输出",
-      ready: "运行后显示元件数量。",
     },
   },
   closing: {
@@ -303,7 +321,7 @@ const zh: Content = {
   },
   team: {
     title: "OpenPE 团队",
-    lede: "OpenPE 由来自全球多所知名高校的贡献者共同开发。",
+    lede: ["来自全球多所高校的贡献者", "共同开发了 OpenPE。"],
     core: "作者",
     institutions: "院校",
     schoolNames: {
@@ -316,11 +334,16 @@ const zh: Content = {
     },
   },
   footer: {
-    license: "Apache-2.0 · © 2026 OpenPE 贡献者",
+    license: `${licenseId} · © 2026 OpenPE 贡献者`,
     talentLab: "西湖大学 TalentLab",
     tueEes: "TU/e 电能系统研究组",
   },
 }
+
+export const pluginOutput = {
+  title: "Sample output",
+  ready: "Run to count parts.",
+} as const
 
 export const closingCopy = {
   line1: "What will you",

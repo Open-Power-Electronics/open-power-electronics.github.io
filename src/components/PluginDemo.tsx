@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Play, Puzzle, RotateCcw } from "lucide-react"
+import { pluginOutput } from "@/i18n/content.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 
 const sampleProject = {
@@ -45,13 +46,13 @@ export function PluginDemo() {
 })`}</code>
           </pre>
         </div>
-        <div className="min-w-0 bg-ink px-4 py-3.5 text-paper sm:px-5">
-          <h4 className="font-mono text-sm font-medium text-mint">{demo.output}</h4>
+        <div lang="en" className="min-w-0 bg-ink px-4 py-3.5 text-paper sm:px-5">
+          <h4 className="font-mono text-sm font-medium text-mint">{pluginOutput.title}</h4>
           <div id="custom-plugin-output" role="status" aria-atomic="true" className="mt-2 min-h-7">
             {hasResult ? (
               <pre className="font-mono text-lg text-paper motion-safe:animate-[rise_240ms_ease-out_both]"><code>{count}</code></pre>
             ) : (
-              <p className="text-sm leading-relaxed text-mint">{demo.ready}</p>
+              <p className="text-sm leading-relaxed text-mint">{pluginOutput.ready}</p>
             )}
           </div>
         </div>

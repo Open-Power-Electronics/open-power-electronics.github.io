@@ -116,6 +116,7 @@
 }
 
 .architecture-output {
+  align-content: start;
   padding-block: 0.625rem;
   border-color: var(--color-line-strong);
   background: var(--color-paper);
@@ -129,6 +130,7 @@
   color: var(--color-body);
   font-size: clamp(0.75rem, 0.73rem + 0.25vw, 0.9rem);
   font-weight: 500;
+  line-height: 1.5;
 }
 
 .architecture-core {
