@@ -46,6 +46,7 @@ export type Content = {
     lede: Prose
     thermal: Term
     spice: Term
+    powerIntegrity: Term
     emc: Term
     parasitics: Term
     skill: Term
@@ -94,14 +95,14 @@ const en: Content = {
   },
   workspace: {
     title: "Design alongside your Agent",
-    lede: "The agent conversation sits on the left and the editable design on the right: schematic, PCB layout, 3D model and native KiCad source. Select a marker to see what each area does.",
-    imageAlt: "OpenPE desktop with the EMC Flyback layout open and transformer T1 selected",
+    lede: "Chat with your Agent on the left and edit the schematic, PCB layout, 3D assembly or native KiCad files on the right. Select a marker to explore the workspace.",
+    imageAlt: "OpenPE with the Agent sidebar on the left and transformer T1 selected in the EMC Flyback layout",
     parts: [
-      { name: "Session manager", body: "Switch between conversations." },
-      { name: "Agent interface", body: "Discuss and request edits." },
-      { name: "Design workspace", body: "Open Schematic, Layout, Model or Source." },
+      { name: "Agent sidebar", body: "Show or hide chat with the top-left button. Your draft stays in place." },
+      { name: "Message your Agent", body: "Ask about the circuit or request an edit." },
+      { name: "Design workspace", body: "Open Schematic, Layout, Assembly or Source." },
       { name: "Properties", body: "Inspect or edit the selection." },
-      { name: "Layout plugins", body: "Open Layout Thermal, Layout Parasitics, EMC Analysis or Power Integrity from the toolbar." },
+      { name: "Layout plugins", body: "Check PCB temperature, parasitics, EMC risks and power integrity." },
     ],
   },
   workflow: {
@@ -140,7 +141,7 @@ const en: Content = {
   },
   plugins: {
     title: "Extend the workbench",
-    lede: "Five plugins ship built in: PCB temperature, parasitics, SPICE, EMC geometry review and PE layout guidance. You can also write your own in JavaScript.",
+    lede: "Six built-in plugins cover circuit simulation, PCB analysis and layout guidance. You can also write your own in JavaScript.",
     thermal: {
       name: "Layout Thermal",
       body: "Map PCB temperatures with Gmsh and Elmer.",
@@ -148,6 +149,10 @@ const en: Content = {
     spice: {
       name: "SPICE Simulation",
       body: "Run a transient from the schematic.",
+    },
+    powerIntegrity: {
+      name: "Power Integrity",
+      body: "Map DC voltage drop and current density on the PCB.",
     },
     emc: {
       name: "EMC Analysis",
@@ -226,17 +231,17 @@ const zh: Content = {
       "在左侧与 Agent 对话，",
       "在右侧编辑原理图、",
       "PCB 布局、",
-      "三维模型和 KiCad 源文件。",
+      "三维装配和 KiCad 源文件。",
       "点击图中标记，",
       "了解各区域的用途。",
     ],
-    imageAlt: "OpenPE 桌面端的 EMC Flyback PCB 布局，已选中变压器 T1",
+    imageAlt: "OpenPE 左侧展开 Agent 对话，右侧在 EMC Flyback 布局中选中变压器 T1",
     parts: [
-      { name: "会话管理", body: "切换对话。" },
-      { name: "Agent 对话", body: ["和 Agent 讨论设计，", "提出修改请求。"] },
-      { name: "设计工作区", body: ["切换视图，", "查看原理图、", "PCB 布局、", "三维模型和源文件。"] },
+      { name: "Agent 侧边栏", body: ["点击左上角的按钮", "收起或展开对话。", "草稿会保留。"] },
+      { name: "给 Agent 发消息", body: ["询问电路原理，", "或提出修改请求。"] },
+      { name: "设计工作区", body: ["切换视图，", "查看原理图、", "PCB 布局、", "三维装配和源文件。"] },
       { name: "属性面板", body: "查看或编辑所选对象。" },
-      { name: "布局插件", body: ["从工具栏打开热分析、", "寄生参数提取、", "EMC 分析", "或电源完整性分析。"] },
+      { name: "布局插件", body: ["查看 PCB 温度、", "寄生参数、", "EMC 风险和电源完整性。"] },
     ],
   },
   workflow: {
@@ -281,12 +286,8 @@ const zh: Content = {
   plugins: {
     title: "扩展工作台",
     lede: [
-      "内置五款插件，支持 ",
-      "PCB 温度分析、",
-      "寄生参数提取、",
-      "SPICE 仿真、",
-      "EMC 几何审查",
-      "和电力电子布局指导。",
+      "六款内置插件涵盖电路仿真、",
+      "PCB 分析和布局指导。",
       "你也可以用 JavaScript ",
       "编写自己的插件。",
     ],
@@ -297,6 +298,10 @@ const zh: Content = {
     spice: {
       name: "SPICE Simulation",
       body: ["基于原理图", "进行瞬态仿真。"],
+    },
+    powerIntegrity: {
+      name: "Power Integrity",
+      body: ["查看 PCB 上的直流压降", "和电流密度分布。"],
     },
     emc: {
       name: "EMC Analysis",

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regenerate the web film derivative, muted clips and posters from the promo master.
-# Current release: OpenPE.mp4, as recorded in OpenPE promotion/video/VERIFY.md.
-# SHA-256: 0e8731c139c718ac3f1a3ca524dd04f7c22db0ed57cb2e4a4d42002cb4ca26bd
+# Master: OpenPE promotion/v0.3.0/video/original-cut/out/OpenPE.mp4
+# SHA-256: b6f61b8f814f85fc6aa3d94f7d2fe5235d4b8c8555465db304e79458ef10d4e3
 # Crops use W:H:X:Y on the 1920x1080 composition canvas. Align clip dimensions to 16px to avoid visible decoder padding.
 set -euo pipefail
 
@@ -102,20 +102,27 @@ encode_clip() {
 }
 
 # Keep the editors and analysis panels inside the film's card interior.
+# At 57.2 s the board and both queued annotation thumbnails are visible.
 # Use settled posters. In particular, 88.0 s is still the thermal shot.
 encode_clip spice 35.6 43.9 1360:768:520:168 43.4
-encode_clip layout 44.7 64.8 1360:768:520:168 64.4
+encode_clip layout 44.7 64.8 1360:768:520:168 57.2
 encode_clip case 65.8 79.9 1360:768:520:168 78.8
 encode_clip thermal 84.666667 87.9 1264:720:568:192 87.4
 parasitics_still=91.5
 encode_clip parasitics 88.7 91.9 1264:720:568:192 "$parasitics_still"
 
-# Preserve the original soundtrack and 98 s timeline in a smaller, seekable web encode.
+# Convert the master's BT.601 matrix to explicit HD video colour metadata.
+# Browsers can otherwise assume BT.709 for the film and BT.601 for the JPEG.
 ffmpeg -y -nostdin -hide_banner -loglevel error -i "$master" -map 0:v:0 -map 0:a:0 \
-  -vf "$web_scale" -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -c:a copy \
+  -vf "${web_scale}:in_color_matrix=bt601:out_color_matrix=bt709" \
+  -colorspace bt709 -color_trc bt709 -color_primaries bt709 -color_range tv \
+  -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -c:a copy \
   -movflags +faststart "$film_dir/openpe-workflow-demo.mp4"
-ffmpeg -y -nostdin -hide_banner -loglevel error -ss 4.8 -i "$master" -frames:v 1 \
-  -vf "${web_scale},crop=1056:752:816:172" -q:v 2 -update 1 "$film_dir/openpe-workflow-demo.jpg"
+# Use the first decoded frame of the white Assembly opening as the poster.
+ffmpeg -y -nostdin -hide_banner -loglevel error -i "$film_dir/openpe-workflow-demo.mp4" \
+  -vf "scale=in_color_matrix=bt709:out_color_matrix=bt601:out_range=full,format=yuvj420p" \
+  -frames:v 1 -q:v 1 -update 1 "$film_dir/openpe-workflow-demo.jpg"
+
 ffmpeg -y -nostdin -hide_banner -loglevel error -ss "$parasitics_still" -i "$master" -frames:v 1 \
   -vf "${web_scale},crop=1212:638:594:224" -c:v libwebp -quality 91 -compression_level 6 \
   "$film_dir/layout-parasitics.webp"

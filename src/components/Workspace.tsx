@@ -11,7 +11,7 @@ import { ChapterSection, Phrases, SectionHeader } from "./primitives.tsx"
 const CALLOUTS = [
   { letter: "A", x: 13.2, y: 11, tip: "top-full left-0 mt-3.5" },
   { letter: "B", x: 17.8, y: 90.2, tip: "bottom-full left-0 mb-3.5" },
-  { letter: "C", x: 66.5, y: 11, tip: "top-full left-1/2 mt-3.5 -translate-x-1/2" },
+  { letter: "C", x: 65, y: 11, tip: "top-full left-1/2 mt-3.5 -translate-x-1/2" },
   { letter: "D", x: 91, y: 15.1, tip: "right-full top-0 mr-3.5" },
   { letter: "E", x: 73.8, y: 21, tip: "top-full right-0 mt-3.5" },
 ] as const
@@ -107,13 +107,13 @@ export function Workspace() {
                     id={tipId}
                     role="tooltip"
                     className={cn(
-                      "surface absolute w-[min(264px,58vw)] rounded-2xl px-4 py-3 text-left transition-opacity duration-200",
+                      "surface absolute w-[min(264px,58vw)] rounded-2xl px-4 py-3 text-left transition-opacity duration-200 max-[26rem]:px-3 max-[26rem]:py-2",
                       callout.tip,
                       shown ? "visible opacity-100" : "pointer-events-none invisible opacity-0",
                     )}
                   >
-                    <p className="text-[15px] leading-6 font-semibold tracking-[-0.015em] text-ink">{part.name}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-body"><Phrases>{part.body}</Phrases></p>
+                    <p className="text-[15px] leading-6 font-semibold tracking-[-0.015em] text-ink max-[26rem]:text-sm">{part.name}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-body max-[26rem]:text-[13px] max-[26rem]:leading-[17px]"><Phrases>{part.body}</Phrases></p>
                   </div>
                 </div>
               )

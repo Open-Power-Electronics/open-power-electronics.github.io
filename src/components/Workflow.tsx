@@ -12,16 +12,16 @@ const SchematicIcon = createLucideIcon("Schematic", [
   ["path", { d: "M14 20h8l-4 3Z", key: "ground" }],
 ])
 
-const ModelIcon = createLucideIcon("Model", [
-  ["path", { d: "M3 8h7v8h5v5H3Z", key: "profile" }],
-  ["path", { d: "m3 8 6-5h7v8h5v5l-6 5", key: "extrusion" }],
-  ["path", { d: "m10 8 6-5m-6 13 6-5m-1 5 6-5", key: "edges" }],
+const AssemblyIcon = createLucideIcon("Assembly", [
+  ["path", { d: "m5 5.5 7-3.5 7 3.5L12 9Z", key: "top" }],
+  ["path", { d: "M5 5.5v5l7 3.5 7-3.5v-5M12 9v5", key: "body" }],
+  ["path", { d: "m6 14-4 2 10 5 10-5-4-2", key: "board" }],
 ])
 
 const workflowSteps = [
   { clip: "spice", icon: SchematicIcon },
   { clip: "layout", icon: CircuitBoard },
-  { clip: "case", icon: ModelIcon },
+  { clip: "case", icon: AssemblyIcon },
 ] as const
 
 export function Workflow() {

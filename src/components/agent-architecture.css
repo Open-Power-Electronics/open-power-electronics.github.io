@@ -240,46 +240,29 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .agent-architecture-flow :is(.architecture-node, .architecture-wire) {
-    --reveal-progress: clamp(0, calc((var(--stage-progress, 1) - var(--reveal-start, 0)) / var(--reveal-span, 0.28)), 1);
+    --reveal-progress: clamp(0, calc((var(--stage-progress, 1) - var(--reveal-start, 0)) / var(--reveal-span, 0.10)), 1);
   }
 
-  .architecture-actor {
-    --reveal-start: 0.02;
-  }
-
-  .architecture-context,
-  .architecture-gui {
-    --reveal-start: 0.19;
-  }
-
-  .architecture-context-to-agent,
-  .architecture-human-to-gui {
-    --reveal-start: 0.23;
-  }
-
-  .architecture-gui-to-context {
-    --reveal-start: 0.31;
-    --reveal-span: 0.24;
-  }
-
-  .architecture-api,
-  .architecture-gui-to-api {
-    --reveal-start: 0.44;
-  }
+  /* Reveal each connection just before its destination, in film order. */
+  .architecture-human { --reveal-start: 0; }
+  .architecture-human-to-gui { --reveal-start: 0.08; }
+  .architecture-gui { --reveal-start: 0.13; }
+  .architecture-gui-to-context { --reveal-start: 0.21; }
+  .architecture-context { --reveal-start: 0.26; }
+  .architecture-context-to-agent { --reveal-start: 0.34; }
+  .architecture-agent { --reveal-start: 0.39; }
 
   .architecture-agent-to-api {
-    --reveal-start: 0.55;
-    --reveal-span: 0.36;
+    --reveal-start: 0.47;
+    --reveal-span: 0.15;
   }
 
-  .architecture-api-to-core,
-  .architecture-api-to-plugins {
-    --reveal-start: 0.64;
-  }
-
-  .architecture-output {
-    --reveal-start: 0.67;
-  }
+  .architecture-gui-to-api { --reveal-start: 0.53; }
+  .architecture-api { --reveal-start: 0.59; }
+  .architecture-api-to-core { --reveal-start: 0.67; }
+  .architecture-core { --reveal-start: 0.73; }
+  .architecture-api-to-plugins { --reveal-start: 0.81; }
+  .architecture-plugins { --reveal-start: 0.87; }
 
   [data-scroll-ready] .agent-architecture .architecture-node {
     opacity: var(--reveal-progress);
