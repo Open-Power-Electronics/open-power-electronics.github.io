@@ -16,6 +16,12 @@ Source: https://ngspice.sourceforge.io/images/nglogo.jpg
 Credit: ngspice project. Converted to PNG without changing decoded pixels.
 ngspice-mono.png retains the lettering and a disc outline with transparency.
 
+Pulsim logo (docs/assets/images/pulsim-logo.svg)
+Source: https://github.com/lgili/Pulsim/blob/e292ab0cc8460c5c8c651b5f77416ffc38fb8f8a/docs/assets/images/pulsim-logo.svg
+Credit: Luiz Carlos Gili and Pulsim contributors. MIT License (pulsim-LICENSE.txt).
+The original SVG is preserved as pulsim.svg. pulsim-mono.svg trims the margins
+and uses the waveform and terminal dots as transparent cutouts.
+
 Gmsh icon (utils/icons/gmsh-no-text.png)
 Source: https://gmsh.info/src/gmsh-4.15.2-source.tgz
 Credit: Gmsh project. Resized proportionally for the homepage.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 58 58">
+  <!-- Adapted from the Pulsim logo under the MIT License. See NOTICE.txt. -->
+  <defs>
+    <mask id="cutouts">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="white" stroke="white" stroke-width="2"/>
+      <path d="M10 36h9l6-15 8 26 8-19 6 8h7" fill="none" stroke="black" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="36" r="2.5"/>
+      <circle cx="50" cy="36" r="2.5"/>
+    </mask>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" mask="url(#cutouts)"/>
+</svg>

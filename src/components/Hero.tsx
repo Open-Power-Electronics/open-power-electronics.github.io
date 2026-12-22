@@ -7,6 +7,7 @@ const foundations = [
   { name: "KiCad", icon: "/technology/kicad-mono.svg" },
   { name: "Open CASCADE", icon: "/technology/opencascade.png" },
   { name: "ngspice", icon: "/technology/ngspice-mono.png" },
+  { name: "Pulsim", icon: "/technology/pulsim-mono.svg" },
   { name: "Gmsh", icon: "/technology/gmsh-mono.png" },
   { name: "Elmer", icon: "/technology/elmer-mono.png" },
 ] as const
