@@ -1,4 +1,4 @@
-import { Bot, Network, Puzzle, UserRound } from "lucide-react"
+import { Blocks, Bot, Network, UserRound } from "lucide-react"
 import { useId, type CSSProperties } from "react"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { Phrases } from "./primitives.tsx"
@@ -81,7 +81,7 @@ export function AgentArchitecture() {
         </div>
         <div className="architecture-node architecture-output architecture-plugins">
           <strong className="architecture-module-label">
-            <Puzzle aria-hidden="true" />
+            <Blocks aria-hidden="true" />
             {plugins.name}
           </strong>
           <span className="architecture-node-detail"><Phrases>{plugins.body}</Phrases></span>

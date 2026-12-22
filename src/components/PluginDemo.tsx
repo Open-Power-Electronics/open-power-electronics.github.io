@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Play, Puzzle, RotateCcw } from "lucide-react"
+import { Blocks, Play, RotateCcw } from "lucide-react"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 
 const sampleProject = {
@@ -17,7 +17,7 @@ export function PluginDemo() {
     <article className="surface mt-6 overflow-hidden" aria-labelledby="custom-plugin-title">
       <header className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-2.5">
-          <Puzzle aria-hidden="true" className="size-4 shrink-0 text-green-hover" />
+          <Blocks aria-hidden="true" className="size-5 shrink-0 text-green-hover" />
           <h3 id="custom-plugin-title" className="text-lg font-semibold text-ink">{demo.name}</h3>
         </div>
         <button
