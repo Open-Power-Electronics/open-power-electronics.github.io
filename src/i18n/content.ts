@@ -28,7 +28,6 @@ export type Content = {
   agents: {
     title: string
     lede: Prose
-    more: string
     architecture: {
       title: string
       description: Prose
@@ -46,11 +45,12 @@ export type Content = {
     lede: Prose
     thermal: Term
     spice: Term
+    pulsim: Term
     powerIntegrity: Term
     emc: Term
     parasitics: Term
     skill: Term
-    yours: { name: string; run: string; reset: string }
+    yours: { name: string; run: string; reset: string; output: string; ready: string }
   }
   closing: { platformsLabel: string }
   team: {
@@ -64,7 +64,7 @@ export type Content = {
 }
 
 const en: Content = {
-  meta: { title: "OpenPE · AI-Native Workbench for Power Electronics Engineer" },
+  meta: { title: "OpenPE · AI-Native Workbench for Power Electronics Engineers" },
   nav: {
     workspace: "Workspace",
     workflow: "Workflow",
@@ -85,7 +85,7 @@ const en: Content = {
     titleMain: "AI-Native Workbench",
     titleFor: "for",
     titleDomain: "Power Electronics",
-    titleRole: "Engineer",
+    titleRole: "Engineers",
     download: "Download",
   },
   film: {
@@ -95,60 +95,63 @@ const en: Content = {
   },
   workspace: {
     title: "Design alongside your Agent",
-    lede: "Chat with your Agent on the left and edit the schematic, PCB layout, 3D assembly or native KiCad files on the right. Select a marker to explore the workspace.",
+    lede: "Chat with your Agent on the left. On the right, switch between Schematic, Layout, Assembly and Source. Select a marker to explore the workspace.",
     imageAlt: "OpenPE with the Agent sidebar on the left and transformer T1 selected in the EMC Flyback layout",
     parts: [
       { name: "Agent sidebar", body: "Show or hide chat with the top-left button. Your draft stays in place." },
       { name: "Message your Agent", body: "Ask about the circuit or request an edit." },
-      { name: "Design workspace", body: "Open Schematic, Layout, Assembly or Source." },
+      { name: "Design workspace", body: "Edit the circuit, PCB, 3D assembly or native KiCad 10 files." },
       { name: "Properties", body: "Inspect or edit the selection." },
       { name: "Layout plugins", body: "Check PCB temperature, parasitics, EMC risks and power integrity." },
     ],
   },
   workflow: {
-    title: "From schematic to enclosure",
-    lede: "One project from circuit to enclosure. Edit directly or ask your agent at any step.",
+    title: "From schematic to assembly",
+    lede: "Follow the EMC Flyback project across three editors. Edit directly or ask your Agent for help at any step.",
     steps: [
       {
         chapter: "Schematic",
-        caption: "Your agent runs an ngspice transient and tunes R15 until VOUT sits inside ±1%.",
+        caption: "After tuning R15, VOUT stays within ±1% of 12 V over the last 2 ms of the SPICE transient.",
       },
       {
         chapter: "Layout",
-        caption: "Place a group of parts, then mark a region and comment for your agent.",
+        caption: "Press Tab to accept the placement preview. Board annotations attach screenshots and comments to your next message.",
       },
       {
-        chapter: "Module",
-        caption: "Model the enclosure from dimensions, then refine posts, walls and lid in conversation.",
+        chapter: "Assembly",
+        caption: "Inspect the populated PCB in 3D, then model the enclosure, mounting posts and clear lid around it.",
       },
     ],
   },
   agents: {
-    title: "Work with your local Agent",
-    lede: "The mode sets agent permissions. Your AI provider receives the prompts and context you send.",
-    more: "More Agents",
+    title: "Choose your Agent",
+    lede: "Select a local CLI in Settings → Agents. In Review mode, you decide which edits to apply. Your provider receives the prompts and context you send.",
     architecture: {
       title: "OpenPE architecture",
-      description: "The GUI supplies project context to the Agent, and both use the Uniform API for Core and plugins.",
+      description: "The Agent receives context from the open project. The GUI and Agent use the same API to access Core and plugins.",
       agent: "Agent",
       human: "Human",
       context: "Context Management",
       gui: "GUI",
       api: "Uniform API",
-      core: { name: "Core", body: "Electronic design automation" },
-      plugins: { name: "Plugins", body: "Physics-based design verification" },
+      core: { name: "Core", body: "Project editing and undo" },
+      plugins: { name: "Plugins", body: "Simulation, analysis and guidance" },
     },
   },
   plugins: {
-    title: "Extend the workbench",
-    lede: "Six built-in plugins cover circuit simulation, PCB analysis and layout guidance. You can also write your own in JavaScript.",
+    title: "Extend your workbench",
+    lede: "Seven built-in plugins cover circuit simulation, PCB analysis and layout guidance. You can also install local JavaScript plugins.",
     thermal: {
       name: "Layout Thermal",
-      body: "Map PCB temperatures with Gmsh and Elmer.",
+      body: "Estimate steady-state PCB temperatures with Gmsh and Elmer.",
     },
     spice: {
-      name: "SPICE Simulation",
-      body: "Run a transient from the schematic.",
+      name: "SPICE",
+      body: "Run ngspice transients and inspect voltage and current waveforms.",
+    },
+    pulsim: {
+      name: "Pulsim",
+      body: "Simulate switching circuits with sampled control loops and PWM.",
     },
     powerIntegrity: {
       name: "Power Integrity",
@@ -164,12 +167,14 @@ const en: Content = {
     },
     skill: {
       name: "PE Layout Skill",
-      body: "Guide power-electronics PCB design and review.",
+      body: "Give your Agent guidance on PCB placement, routing and review.",
     },
     yours: {
       name: "Your plugin",
       run: "Run",
       reset: "Reset",
+      output: "Sample output",
+      ready: "Run to count schematic components.",
     },
   },
   closing: {
@@ -197,7 +202,7 @@ const en: Content = {
 }
 
 const zh: Content = {
-  meta: { title: "OpenPE · 电力电子工程师的 AI-Native 工作台" },
+  meta: { title: "OpenPE · 电力电子工程师的 AI 原生工作台" },
   nav: {
     workspace: "工作区",
     workflow: "工作流",
@@ -215,7 +220,7 @@ const zh: Content = {
     openSource: "开源",
     latestRelease: "最新版本",
     foundations: "基于开源技术",
-    titleMain: "AI-Native 工作台",
+    titleMain: "AI 原生工作台",
     titleDomain: "电力电子",
     titleRole: "工程师的",
     download: "下载",
@@ -231,7 +236,7 @@ const zh: Content = {
       "在左侧与 Agent 对话，",
       "在右侧编辑原理图、",
       "PCB 布局、",
-      "三维装配和 KiCad 源文件。",
+      "整板装配和 KiCad 10 原生文件。",
       "点击图中标记，",
       "了解各区域的用途。",
     ],
@@ -239,65 +244,67 @@ const zh: Content = {
     parts: [
       { name: "Agent 侧边栏", body: ["点击左上角的按钮", "收起或展开对话。", "草稿会保留。"] },
       { name: "给 Agent 发消息", body: ["询问电路原理，", "或提出修改请求。"] },
-      { name: "设计工作区", body: ["切换视图，", "查看原理图、", "PCB 布局、", "三维装配和源文件。"] },
+      { name: "设计工作区", body: ["在 Schematic、", "Layout、", "Assembly 和 Source ", "之间切换。"] },
       { name: "属性面板", body: "查看或编辑所选对象。" },
       { name: "布局插件", body: ["查看 PCB 温度、", "寄生参数、", "EMC 风险和电源完整性。"] },
     ],
   },
   workflow: {
-    title: "从原理图到外壳",
-    lede: ["从电路设计到外壳建模，", "都在同一个工程里完成。", "每一步都可以自己动手，", "也可以请 Agent 协助。"],
+    title: "从原理图到整板装配",
+    lede: ["以 EMC Flyback 为例，", "在同一个工程中完成电路仿真、", "PCB 布局和整板装配。", "每一步都可以自己动手，", "也可以请 Agent 协助。"],
     steps: [
       {
         chapter: "原理图",
-        caption: ["Agent 运行 ngspice 瞬态仿真，", "调整 R15，", "将 VOUT 误差控制在 ±1% 以内。"],
+        caption: ["调整 R15 后，", "在 SPICE 瞬态仿真的最后 2 ms 内，", "VOUT 保持在 12 V ±1% 范围内。"],
       },
       {
         chapter: "PCB 布局",
-        caption: ["放好一组元件后，", "圈出需要调整的区域，", "写下批注发给 Agent。"],
+        caption: ["按 Tab 确认预览中的元件位置，", "然后在板上添加批注。", "截图和批注会随下一条消息发给 Agent。"],
       },
       {
-        chapter: "外壳建模",
-        caption: ["按尺寸建立外壳模型，", "再与 Agent 讨论如何调整", "立柱、侧壁和盖板。"],
+        chapter: "整板装配",
+        caption: ["在三维视图中查看装好元器件的 PCB，", "再为它设计外壳、", "安装柱和透明盖板。"],
       },
     ],
   },
   agents: {
-    title: "与本地 Agent 协作",
+    title: "选择你的 Agent",
     lede: [
-      "Agent 在工程中的操作权限",
-      "取决于接入模式。",
-      "你选择的 AI 服务商",
-      "会收到你发送的提示词和上下文。",
+      "在 Settings → Agents 中选择本机的命令行工具。",
+      "在 Review（审阅）模式下，",
+      "由你决定应用哪些修改。",
+      "服务商会收到你发送的提示词和上下文。",
     ],
-    more: "更多 Agent",
     architecture: {
       title: "OpenPE 架构",
-      description: ["图形界面向 Agent 提供工程上下文，", "两者通过统一 API 调用核心与插件。"],
+      description: ["Agent 获取当前工程的上下文。", "图形界面和 Agent 通过统一 API 调用核心与插件。"],
       agent: "Agent",
       human: "用户",
       context: "上下文管理",
       gui: "图形界面",
       api: "统一 API",
-      core: { name: "核心", body: ["驱动电子设计", "自动化"] },
-      plugins: { name: "插件", body: ["以物理仿真", "验证设计"] },
+      core: { name: "核心", body: "工程编辑与撤销" },
+      plugins: { name: "插件", body: ["仿真、分析", "与设计指导"] },
     },
   },
   plugins: {
     title: "扩展工作台",
     lede: [
-      "六款内置插件涵盖电路仿真、",
+      "七款内置插件涵盖电路仿真、",
       "PCB 分析和布局指导。",
-      "你也可以用 JavaScript ",
-      "编写自己的插件。",
+      "也可以安装本地 JavaScript 插件。",
     ],
     thermal: {
       name: "Layout Thermal",
-      body: ["用 Gmsh 和 Elmer ", "计算 PCB 温度分布。"],
+      body: ["用 Gmsh 和 Elmer ", "估算 PCB 稳态温度分布。"],
     },
     spice: {
-      name: "SPICE Simulation",
-      body: ["基于原理图", "进行瞬态仿真。"],
+      name: "SPICE",
+      body: ["运行 ngspice 瞬态仿真，", "查看电压和电流波形。"],
+    },
+    pulsim: {
+      name: "Pulsim",
+      body: ["为开关电路配置采样控制环路和 PWM，", "运行闭环仿真。"],
     },
     powerIntegrity: {
       name: "Power Integrity",
@@ -313,12 +320,14 @@ const zh: Content = {
     },
     skill: {
       name: "PE Layout Skill",
-      body: ["为电力电子 PCB ", "设计和审查提供指导。"],
+      body: ["为 Agent 提供 PCB ", "布局、布线和审查指导。"],
     },
     yours: {
       name: "自定义插件",
       run: "运行",
       reset: "重置",
+      output: "示例输出",
+      ready: "点击运行，统计原理图中的元件数量。",
     },
   },
   closing: {
@@ -344,11 +353,6 @@ const zh: Content = {
     tueEes: "TU/e 电能系统研究组",
   },
 }
-
-export const pluginOutput = {
-  title: "Sample output",
-  ready: "Run to count parts.",
-} as const
 
 export const closingCopy = {
   line1: "What will you",

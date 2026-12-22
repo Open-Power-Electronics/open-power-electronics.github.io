@@ -2,7 +2,7 @@ export const GITHUB_ORG_URL = "https://github.com/Open-Power-Electronics"
 export const OPENPE_REPO_URL = "https://github.com/Open-Power-Electronics/OpenPE"
 export const OPENPE_RELEASES_URL = `${OPENPE_REPO_URL}/releases`
 
-export const PLATFORMS = ["Windows x64", "macOS arm64", "Linux x64"] as const
+export const PLATFORMS = ["Windows x64", "macOS arm64", "Linux x64 (glibc 2.41+)"] as const
 
 export const FILM_ID = "film"
 
@@ -20,7 +20,7 @@ export const WORKSPACE_SHOT = {
 export const FILM = {
   src: "/media/openpe-workflow-demo.mp4",
   poster: "/media/openpe-workflow-demo.jpg",
-  durationSeconds: 98,
+  durationSeconds: 100,
 } as const
 
 type ClipSpec = { width: number; height: number }

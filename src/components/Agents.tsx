@@ -1,4 +1,3 @@
-import { CirclePlus } from "lucide-react"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { AgentArchitecture } from "./AgentArchitecture.tsx"
 import { ChapterSection, SectionHeader, revealDelay } from "./primitives.tsx"
@@ -15,18 +14,18 @@ const tile = "flex min-w-0 items-center justify-center gap-2 rounded-xl border p
 
 export function Agents() {
   const { t } = useI18n()
-  const { title, lede, more } = t.agents
+  const { title, lede } = t.agents
 
   return (
     <ChapterSection chapter="agents" className="bg-white">
       <div id="privacy" className="container-page">
         <SectionHeader chapter="agents" title={title} lede={lede} />
         <AgentArchitecture />
-        <ul role="list" className="chapter-content grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
+        <ul role="list" className="chapter-content flex flex-wrap justify-center gap-2.5">
           {providers.map((provider, index) => (
             <li
               key={provider.name}
-              className={`${tile} border-line bg-white text-ink`}
+              className={`${tile} basis-[calc((100%-0.625rem)/2)] border-line bg-white text-ink sm:basis-[calc((100%-1.25rem)/3)] lg:flex-1`}
               data-reveal
               style={revealDelay(index * 0.065)}
             >
@@ -34,14 +33,6 @@ export function Agents() {
               <span>{provider.name}</span>
             </li>
           ))}
-          <li
-            className={`${tile} border-dashed border-green/35 bg-mint-2 text-green-deep`}
-            data-reveal
-            style={revealDelay(providers.length * 0.065)}
-          >
-            <CirclePlus aria-hidden="true" className="size-[22px] shrink-0" strokeWidth={1.65} />
-            <span>{more}</span>
-          </li>
         </ul>
       </div>
     </ChapterSection>

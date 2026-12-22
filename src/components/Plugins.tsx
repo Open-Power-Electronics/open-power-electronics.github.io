@@ -1,4 +1,4 @@
-import { Activity, BookOpen, Spline, Thermometer, Waves, Zap } from "lucide-react"
+import { Activity, BookOpen, Spline, SquareActivity, Thermometer, Waves, Zap } from "lucide-react"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { Clip } from "./Clip.tsx"
 import { ChapterSection, Phrases, SectionHeader } from "./primitives.tsx"
@@ -13,6 +13,7 @@ export function Plugins() {
   ] as const
   const entries = [
     { ...p.spice, icon: Activity },
+    { ...p.pulsim, icon: SquareActivity },
     { ...p.powerIntegrity, icon: Zap },
     { ...p.emc, icon: Waves },
     { ...p.skill, icon: BookOpen },
@@ -36,7 +37,7 @@ export function Plugins() {
             </figure>
           ))}
         </div>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 xl:gap-6">
           {entries.map(({ icon: Icon, name, body }) => (
             <li key={name} className="flex items-start gap-2.5 border-t border-line pt-3">
               <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-hover" />

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regenerate the web film derivative, muted clips and posters from the promo master.
 # Master: OpenPE promotion/v0.3.0/video/original-cut/out/OpenPE.mp4
-# SHA-256: b6f61b8f814f85fc6aa3d94f7d2fe5235d4b8c8555465db304e79458ef10d4e3
+# SHA-256: c7005de8d5a43b9b7bc3efba9c8838e91cbfd2e5c74767971f7c3529c56f24d5
 # Crops use W:H:X:Y on the 1920x1080 composition canvas. Align clip dimensions to 16px to avoid visible decoder padding.
 set -euo pipefail
 
@@ -102,14 +102,14 @@ encode_clip() {
 }
 
 # Keep the editors and analysis panels inside the film's card interior.
-# At 57.2 s the board and both queued annotation thumbnails are visible.
-# Use settled posters. In particular, 88.0 s is still the thermal shot.
-encode_clip spice 35.6 43.9 1360:768:520:168 43.4
-encode_clip layout 44.7 64.8 1360:768:520:168 57.2
-encode_clip case 65.8 79.9 1360:768:520:168 78.8
-encode_clip thermal 84.666667 87.9 1264:720:568:192 87.4
-parasitics_still=91.5
-encode_clip parasitics 88.7 91.9 1264:720:568:192 "$parasitics_still"
+# At 58.2 s the board and both queued annotation thumbnails are visible.
+# The five-second plugin catalog ends at 86 s. The analysis shots start at 86 and 90 s.
+encode_clip spice 36.6 44.9 1360:768:520:168 44.4
+encode_clip layout 45.7 65.8 1360:768:520:168 58.2
+encode_clip case 66.8 80.9 1360:768:520:168 79.8
+encode_clip thermal 86.666667 89.9 1264:720:568:192 89.4
+parasitics_still=93.5
+encode_clip parasitics 90.7 93.9 1264:720:568:192 "$parasitics_still"
 
 # Convert the master's BT.601 matrix to explicit HD video colour metadata.
 # Browsers can otherwise assume BT.709 for the film and BT.601 for the JPEG.
