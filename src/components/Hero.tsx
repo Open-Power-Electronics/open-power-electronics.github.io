@@ -3,15 +3,6 @@ import { Film } from "./Film.tsx"
 import { DownloadActions } from "./DownloadActions.tsx"
 import { Wordmark } from "./primitives.tsx"
 
-const foundations = [
-  { name: "KiCad", icon: "/technology/kicad-mono.svg" },
-  { name: "Open CASCADE", icon: "/technology/opencascade.png" },
-  { name: "ngspice", icon: "/technology/ngspice-mono.png" },
-  { name: "Pulsim", icon: "/technology/pulsim-mono.svg" },
-  { name: "Gmsh", icon: "/technology/gmsh-mono.png" },
-  { name: "Elmer", icon: "/technology/elmer-mono.png" },
-] as const
-
 export function Hero({ version }: { version?: string }) {
   const { lang, t } = useI18n()
   const workbench = <span className="hero-title-main">{t.hero.titleMain}</span>
@@ -36,16 +27,6 @@ export function Hero({ version }: { version?: string }) {
         <div className="hero-film-stage">
           <Film />
         </div>
-        <section className="hero-foundations" aria-label={t.hero.foundations}>
-          <ul className="hero-foundations-list" role="list">
-            {foundations.map(({ name, icon }) => (
-              <li key={name}>
-                <span className="hero-foundations-icon" style={{ maskImage: `url(${icon})` }} aria-hidden="true" />
-                <span className="hero-foundations-tooltip">{name}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </section>
   )

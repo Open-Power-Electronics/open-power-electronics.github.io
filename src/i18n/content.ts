@@ -4,6 +4,18 @@ import type { SchoolId } from "@/content/team.ts"
 export type Lang = "en" | "zh"
 const licenseId = "Apache-2.0"
 
+export const foundations = [
+  { name: "KiCad", icon: "/technology/kicad-mono.svg" },
+  { name: "Open CASCADE", icon: "/technology/opencascade.png" },
+  { name: "ngspice", icon: "/technology/ngspice-mono.png" },
+  { name: "Pulsim", icon: "/technology/pulsim-mono.svg" },
+  { name: "Gmsh", icon: "/technology/gmsh-mono.png" },
+  { name: "Elmer", icon: "/technology/elmer-mono.png" },
+  { name: "Git", icon: "/technology/git.svg" },
+] as const
+
+export type Foundation = (typeof foundations)[number]["name"]
+
 // Group phrases when a line break inside a term would change how the copy reads.
 export type Prose = string | readonly string[]
 type Step = { chapter: string; caption: Prose }
@@ -15,7 +27,6 @@ export type Content = {
   hero: {
     openSource: string
     latestRelease: string
-    foundations: string
     titleMain: string
     titleFor?: string
     titleDomain: string
@@ -60,7 +71,12 @@ export type Content = {
     institutions: string
     schoolNames: Record<SchoolId, readonly [string, string]>
   }
-  footer: { license: string; talentLab: string; tueEes: string }
+  footer: {
+    license: string
+    talentLab: string
+    tueEes: string
+    foundations: string
+  }
 }
 
 const en: Content = {
@@ -81,7 +97,6 @@ const en: Content = {
   hero: {
     openSource: "Open Source",
     latestRelease: "Latest release",
-    foundations: "Built with open source",
     titleMain: "AI-Native Workbench",
     titleFor: "for",
     titleDomain: "Power Electronics",
@@ -198,6 +213,7 @@ const en: Content = {
     license: `${licenseId} · © 2026 OpenPE contributors`,
     talentLab: "Westlake University TalentLab",
     tueEes: "TU/e Electrical Energy Systems",
+    foundations: "Built with open source",
   },
 }
 
@@ -219,7 +235,6 @@ const zh: Content = {
   hero: {
     openSource: "开源",
     latestRelease: "最新版本",
-    foundations: "基于开源技术",
     titleMain: "AI 原生工作台",
     titleDomain: "电力电子",
     titleRole: "工程师的",
@@ -351,6 +366,7 @@ const zh: Content = {
     license: `${licenseId} · © 2026 OpenPE 贡献者`,
     talentLab: "西湖大学 TalentLab",
     tueEes: "TU/e 电能系统研究组",
+    foundations: "基于开源技术",
   },
 }
 

@@ -1,6 +1,8 @@
+import { useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { CHAPTERS, GITHUB_ORG_URL } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
+import { foundations, type Foundation } from "@/i18n/content.ts"
 import { GithubMark, Wordmark } from "./primitives.tsx"
 
 const researchGroupLinks = [
@@ -8,39 +10,92 @@ const researchGroupLinks = [
   { id: "tueEes", href: "https://www.tue.nl/en/research/research-groups/electrical-energy-systems/" },
 ] as const
 
+function Foundations() {
+  const { t } = useI18n()
+  const [tooltip, setTooltip] = useState<Foundation | null>(null)
+
+  return (
+    <section aria-labelledby="foundations-title" className="mt-6 text-center text-line-strong lg:mt-7">
+      <h2 id="foundations-title" className="flex items-center gap-5 text-xs font-medium tracking-[0.08em] text-faint">
+        <span aria-hidden="true" className="h-px flex-1 bg-white/20" />
+        {t.footer.foundations}
+        <span aria-hidden="true" className="h-px flex-1 bg-white/20" />
+      </h2>
+      <div className="mx-auto mt-5 grid max-w-[35rem] grid-cols-7">
+        {foundations.map(({ name, icon }) => (
+          <button
+            key={name}
+            type="button"
+            aria-label={name}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setTooltip(name)
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") setTooltip(null)
+            }}
+            onFocus={() => setTooltip(name)}
+            onBlur={() => setTooltip(null)}
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true })
+              setTooltip(name)
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setTooltip(null)
+            }}
+            className="foundation-button"
+          >
+            <span className="foundation-icon" style={{ maskImage: `url(${icon})` }} aria-hidden="true" />
+            {tooltip === name && (
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-[calc(100%-0.25rem)] z-10 rounded-md bg-white px-2 py-0.5 text-xs whitespace-nowrap text-ink">
+                {name}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function Footer() {
   const { t } = useI18n()
 
   return (
-    <footer className="border-t border-line bg-white">
-      <div className="container-page py-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <Wordmark />
-            <p className="mt-1 text-[13.5px] text-body">{t.footer.license}</p>
+    <footer className="bg-black text-white">
+      <div className="container-page py-8">
+        <div className="flex flex-col items-center gap-4 text-center lg:flex-row lg:justify-between lg:text-left">
+          <div className="flex flex-col items-center gap-2 lg:items-start">
+            <Wordmark className="[&>span]:text-white" />
+            <p className="text-[13px] text-faint">{t.footer.license}</p>
           </div>
-          <nav aria-label={t.nav.footerLabel} className="flex flex-wrap gap-x-4 gap-y-2 md:justify-end">
-            {CHAPTERS.map((chapter) => (
-              <a key={chapter} href={`#${chapter}`} className="text-[14px] font-medium text-body transition-colors hover:text-ink">
-                {t.nav[chapter]}
+          <div className="flex w-full flex-col items-center gap-3 sm:gap-1 lg:w-auto lg:items-end">
+            <nav
+              aria-label={t.nav.footerLabel}
+              className="grid w-full max-w-sm grid-cols-3 text-sm font-medium text-line sm:flex sm:max-w-none sm:justify-center sm:gap-x-6 lg:justify-end"
+            >
+              {CHAPTERS.map((chapter) => (
+                <a key={chapter} href={`#${chapter}`} className="flex min-h-10 items-center justify-center transition-colors hover:text-green sm:min-h-8">
+                  {t.nav[chapter]}
+                </a>
+              ))}
+              <a href={GITHUB_ORG_URL} className="flex min-h-10 items-center justify-center gap-1.5 transition-colors hover:text-green sm:min-h-8">
+                <GithubMark className="size-3.5" />
+                {t.nav.github}
               </a>
-            ))}
-            <a href={GITHUB_ORG_URL} className="inline-flex items-center gap-2 text-[14px] font-medium text-body transition-colors hover:text-ink">
-              <GithubMark className="size-3.5" />
-              {t.nav.github}
-            </a>
-          </nav>
+            </nav>
+            <ul role="list" className="flex flex-col items-center gap-x-6 sm:flex-row">
+              {researchGroupLinks.map(({ id, href }) => (
+                <li key={id}>
+                  <a href={href} className="flex min-h-9 items-center gap-1.5 text-[13px] font-medium text-green underline-offset-4 hover:underline sm:min-h-8">
+                    {t.footer[id]}
+                    <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <ul role="list" className="mt-4 flex flex-col gap-x-6 gap-y-1 border-t border-line pt-3 sm:flex-row sm:flex-wrap">
-          {researchGroupLinks.map(({ id, href }) => (
-            <li key={id}>
-              <a href={href} className="inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-green-deep underline-offset-4 transition-colors hover:underline">
-                {t.footer[id]}
-                <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Foundations />
       </div>
     </footer>
   )
