@@ -35,8 +35,7 @@ export function Hero({ version }: { version?: string }) {
         <div className="hero-film-stage">
           <Film />
         </div>
-        <section className="hero-foundations" aria-labelledby="hero-foundations-title">
-          <h2 id="hero-foundations-title" className="hero-foundations-title">{t.hero.foundations}</h2>
+        <section className="hero-foundations" aria-label={t.hero.foundations}>
           <ul className="hero-foundations-list" role="list">
             {foundations.map(({ name, icon }) => (
               <li key={name}>
