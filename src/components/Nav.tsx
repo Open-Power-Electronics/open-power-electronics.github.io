@@ -114,21 +114,9 @@ export function Nav() {
         <a href="#top" className="-ms-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full">
           <img src="/brand/openpe-mark.svg" alt="OpenPE" width={28} height={28} />
         </a>
-        <div className="flex items-center gap-2">
-          <ul className="hidden items-center gap-0.5 lg:flex">
-            <ChapterLinks active={active} />
-          </ul>
-          <span aria-hidden="true" className="h-4 w-px bg-ink/15" />
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={t.nav.switchLang}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium whitespace-nowrap text-ink-2 transition-colors hover:text-green-deep motion-reduce:transition-none"
-          >
-            <Globe aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
-            <span lang={lang === "en" ? "zh-Hans" : "en"}>{t.nav.languageName}</span>
-          </button>
-        </div>
+        <ul className="hidden items-center gap-0.5 lg:flex">
+          <ChapterLinks active={active} />
+        </ul>
         <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <BrandLink href={POWER_PELICAN_URL} label={t.nav.powerPelican} icon={POWER_PELICAN_MARK} />
           <a
@@ -145,6 +133,15 @@ export function Nav() {
               </span>
             )}
           </a>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={t.nav.switchLang}
+            title={t.nav.switchLang}
+            className="hidden size-9 items-center justify-center rounded-full text-body transition-colors hover:text-green-deep motion-reduce:transition-none lg:inline-flex"
+          >
+            <Globe aria-hidden="true" className="size-[17px]" strokeWidth={1.7} />
+          </button>
           <div
             ref={menu}
             className="relative lg:hidden"
@@ -174,6 +171,21 @@ export function Nav() {
                   <GithubMark className="size-4" />
                   {t.nav.github}
                 </a>
+              </li>
+              <li className="sm:mt-1 sm:border-t sm:border-line sm:pt-1">
+                <button
+                  type="button"
+                  aria-label={t.nav.switchLang}
+                  className="flex min-h-11 w-full items-center gap-2 rounded-full px-3 text-sm font-medium text-body hover:bg-paper hover:text-ink"
+                  onClick={() => {
+                    toggle()
+                    setMenuOpen(false)
+                    trigger.current?.focus()
+                  }}
+                >
+                  <Globe aria-hidden="true" className="size-4" strokeWidth={1.7} />
+                  <span lang={lang === "en" ? "zh-Hans" : "en"}>{t.nav.languageName}</span>
+                </button>
               </li>
             </ul>
           </div>
