@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { Globe, Menu, Star, X } from "lucide-react"
+import { Languages, Menu, Star, X } from "lucide-react"
 import { CHAPTERS, GITHUB_ORG_URL, POWER_PELICAN_MARK, POWER_PELICAN_URL, type Chapter } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { getOrganizationStars } from "@/lib/github.ts"
@@ -140,7 +140,7 @@ export function Nav() {
             title={t.nav.switchLang}
             className="hidden size-9 items-center justify-center rounded-full text-body transition-colors hover:text-green-deep motion-reduce:transition-none lg:inline-flex"
           >
-            <Globe aria-hidden="true" className="size-[17px]" strokeWidth={1.7} />
+            <Languages aria-hidden="true" className="size-5" />
           </button>
           <div
             ref={menu}
@@ -183,7 +183,7 @@ export function Nav() {
                     trigger.current?.focus()
                   }}
                 >
-                  <Globe aria-hidden="true" className="size-4" strokeWidth={1.7} />
+                  <Languages aria-hidden="true" className="size-[18px]" />
                   <span lang={lang === "en" ? "zh-Hans" : "en"}>{t.nav.languageName}</span>
                 </button>
               </li>

@@ -8,7 +8,7 @@ Commands and copy limits are in AGENTS.md. Inter and JetBrains Mono are licensed
 
 ## Power-Pelican
 
-The navigation and footer link to the standalone English benchmark at `/power-pelican/`. Both links use its pelican icon and reveal the name on hover or keyboard focus. The reviewed static snapshot, including the SVG mark, lives in `public/power-pelican/`. The usual site build copies it into `dist/`. The page uses the OpenPE mark from `/brand/` and needs no API key or running evaluation server.
+The pelican icon in the top navigation links to the standalone English benchmark at `/power-pelican/`. Its name appears on hover or keyboard focus. The reviewed static snapshot, including the SVG mark, lives in `public/power-pelican/`. The usual site build copies it into `dist/`. The page uses the OpenPE mark from `/brand/` and needs no API key or running evaluation server.
 
 Refresh the snapshot from a local Power-Pelican checkout with `python export_site.py --site ../open-power-electronics.github.io`. Append `--check` to verify the generated files without writing. Review the images, prompt and scores before publishing. Run `npm run build` and `npm run preview` here to check the homepage link, leaderboard, gallery and scoring page.
 

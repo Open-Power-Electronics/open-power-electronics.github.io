@@ -1,9 +1,9 @@
 import { useState } from "react"
 import { ArrowUpRight } from "lucide-react"
-import { GITHUB_ORG_URL, NAV_LINKS, POWER_PELICAN_MARK } from "@/content/site.ts"
+import { CHAPTERS, GITHUB_ORG_URL } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { foundations, type Foundation } from "@/i18n/content.ts"
-import { BrandLink, GithubMark, Wordmark } from "./primitives.tsx"
+import { GithubMark, Wordmark } from "./primitives.tsx"
 
 const researchGroupLinks = [
   { id: "talentLab", href: "https://ai4s.lab.westlake.edu.cn/" },
@@ -73,14 +73,12 @@ export function Footer() {
               aria-label={t.nav.footerLabel}
               className="grid w-full max-w-sm grid-cols-3 text-sm font-medium text-line sm:flex sm:max-w-none sm:justify-center sm:gap-x-6 lg:justify-end"
             >
-              {NAV_LINKS.map(({ id, href }) => id === "powerPelican" ? (
-                <BrandLink key={id} href={href} label={t.nav[id]} icon={POWER_PELICAN_MARK} />
-              ) : (
-                <a key={id} href={href} className="flex min-h-10 items-center justify-center transition-colors hover:text-green sm:min-h-8">
+              {CHAPTERS.map((id) => (
+                <a key={id} href={`#${id}`} className="flex min-h-10 items-center justify-center transition-colors hover:text-green sm:min-h-8">
                   {t.nav[id]}
                 </a>
               ))}
-              <a href={GITHUB_ORG_URL} className="col-span-3 flex min-h-10 items-center justify-center gap-1.5 transition-colors hover:text-green sm:min-h-8">
+              <a href={GITHUB_ORG_URL} className="flex min-h-10 items-center justify-center gap-1.5 transition-colors hover:text-green sm:min-h-8">
                 <GithubMark className="size-3.5" />
                 {t.nav.github}
               </a>
