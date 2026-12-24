@@ -6,6 +6,12 @@ Apache-2.0. English by default, with a Chinese toggle.
 
 Commands and copy limits are in AGENTS.md. Inter and JetBrains Mono are licensed under the SIL Open Font License.
 
+## Power-Pelican
+
+The navigation and footer link to the standalone English benchmark at `/power-pelican/`. Both links use its pelican icon and reveal the name on hover or keyboard focus. The reviewed static snapshot, including the SVG mark, lives in `public/power-pelican/`. The usual site build copies it into `dist/`. The page uses the OpenPE mark from `/brand/` and needs no API key or running evaluation server.
+
+Refresh the snapshot from a local Power-Pelican checkout with `python export_site.py --site ../open-power-electronics.github.io`. Append `--check` to verify the generated files without writing. Review the images, prompt and scores before publishing. Run `npm run build` and `npm run preview` here to check the homepage link, leaderboard, gallery and scoring page.
+
 ## Demo media
 
 The [OpenPE README](https://github.com/Open-Power-Electronics/OpenPE/blob/main/assets/README.md) and this site share the EMC Flyback workspace screenshot and Assembly view. In `public/media/`, `workspace.webp` shows T1 selected in Layout with the Agent sidebar open. The sidebar button sits before Back in the title bar, as shown in the film’s workspace tour. The social preview `public/og.png` uses the README render. The first frame shows the same assembly on white without a logo, axes or scale. The OpenPE mark and name fade in with the website headline during playback.

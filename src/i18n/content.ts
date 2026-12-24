@@ -1,4 +1,4 @@
-import type { Chapter } from "@/content/site.ts"
+import type { NavLinkId } from "@/content/site.ts"
 import type { SchoolId } from "@/content/team.ts"
 
 export type Lang = "en" | "zh"
@@ -23,7 +23,7 @@ type Term = { name: string; body: Prose }
 
 export type Content = {
   meta: { title: string }
-  nav: Record<Chapter, string> & { github: string; organizationStars: string; menu: string; switchLang: string; primaryLabel: string; footerLabel: string }
+  nav: Record<NavLinkId, string> & { github: string; organizationStars: string; menu: string; languageName: string; switchLang: string; primaryLabel: string; footerLabel: string }
   hero: {
     openSource: string
     latestRelease: string
@@ -87,10 +87,12 @@ const en: Content = {
     agents: "Agents",
     plugins: "Plugins",
     team: "Team",
+    powerPelican: "Power-Pelican",
     github: "GitHub",
     organizationStars: "Total stars across public repositories",
     menu: "Menu",
-    switchLang: "Switch to Chinese",
+    languageName: "中文",
+    switchLang: "Switch to Chinese (中文)",
     primaryLabel: "Primary navigation",
     footerLabel: "Footer navigation",
   },
@@ -225,10 +227,12 @@ const zh: Content = {
     agents: "Agent",
     plugins: "插件",
     team: "团队",
+    powerPelican: "Power-Pelican",
     github: "GitHub",
     organizationStars: "组织公开仓库星标总数",
     menu: "菜单",
-    switchLang: "切换到英文",
+    languageName: "English",
+    switchLang: "切换到英文 (English)",
     primaryLabel: "主导航",
     footerLabel: "页脚导航",
   },

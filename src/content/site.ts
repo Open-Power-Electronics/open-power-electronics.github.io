@@ -1,4 +1,6 @@
 export const GITHUB_ORG_URL = "https://github.com/Open-Power-Electronics"
+export const POWER_PELICAN_URL = "/power-pelican/"
+export const POWER_PELICAN_MARK = `${POWER_PELICAN_URL}power-pelican.svg`
 export const OPENPE_REPO_URL = "https://github.com/Open-Power-Electronics/OpenPE"
 export const OPENPE_RELEASES_URL = `${OPENPE_REPO_URL}/releases`
 
@@ -9,6 +11,12 @@ export const FILM_ID = "film"
 /** Page sections in navigation order. */
 export const CHAPTERS = ["workspace", "workflow", "agents", "plugins", "team"] as const
 export type Chapter = (typeof CHAPTERS)[number]
+
+export const NAV_LINKS = [
+  ...CHAPTERS.map((id) => ({ id, href: `#${id}` })),
+  { id: "powerPelican", href: POWER_PELICAN_URL },
+] as const
+export type NavLinkId = (typeof NAV_LINKS)[number]["id"]
 
 /** 2x capture of the OpenPE workbench: EMC Flyback in Layout with T1 selected. */
 export const WORKSPACE_SHOT = {

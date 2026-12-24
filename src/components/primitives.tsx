@@ -52,6 +52,15 @@ export function GithubMark({ className }: { className?: string }) {
   )
 }
 
+export function BrandLink({ href, label, icon }: { href: string; label: string; icon: string }) {
+  return (
+    <a href={href} aria-label={label} className="brand-link">
+      <img src={icon} width={28} height={28} alt="" />
+      <span className="brand-label" aria-hidden="true"><span>{label}</span></span>
+    </a>
+  )
+}
+
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>

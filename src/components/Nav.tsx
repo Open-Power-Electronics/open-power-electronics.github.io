@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react"
-import { Languages, Menu, Star, X } from "lucide-react"
-import { CHAPTERS, GITHUB_ORG_URL, type Chapter } from "@/content/site.ts"
+import { Globe, Menu, Star, X } from "lucide-react"
+import { CHAPTERS, GITHUB_ORG_URL, POWER_PELICAN_MARK, POWER_PELICAN_URL, type Chapter } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { getOrganizationStars } from "@/lib/github.ts"
 import { cn } from "@/lib/utils.ts"
-import { GithubMark, Wordmark } from "./primitives.tsx"
+import { BrandLink, GithubMark } from "./primitives.tsx"
 
 function useActiveChapter(): Chapter | null {
   const [active, setActive] = useState<Chapter | null>(null)
@@ -110,23 +110,27 @@ export function Nav() {
       data-scrolled={scrolled || undefined}
       data-menu-open={menuOpen || undefined}
     >
-      <nav className="container-page flex h-16 items-center gap-2 sm:gap-6" aria-label={t.nav.primaryLabel}>
-        <a href="#top" className="shrink-0" aria-label="OpenPE">
-          <Wordmark />
+      <nav className="container-page flex h-16 items-center gap-2 max-[30rem]:px-3 sm:gap-6" aria-label={t.nav.primaryLabel}>
+        <a href="#top" className="-ms-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full">
+          <img src="/brand/openpe-mark.svg" alt="OpenPE" width={28} height={28} />
         </a>
-        <ul className="hidden items-center gap-0.5 lg:flex">
-          <ChapterLinks active={active} />
-        </ul>
-        <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-2">
+          <ul className="hidden items-center gap-0.5 lg:flex">
+            <ChapterLinks active={active} />
+          </ul>
+          <span aria-hidden="true" className="h-4 w-px bg-ink/15" />
           <button
             type="button"
             onClick={toggle}
             aria-label={t.nav.switchLang}
-            title={t.nav.switchLang}
-            className="grid size-9 place-items-center rounded-full border border-line bg-white text-body transition-colors hover:bg-paper hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium whitespace-nowrap text-ink-2 transition-colors hover:text-green-deep motion-reduce:transition-none"
           >
-            <Languages className="size-[18px]" strokeWidth={1.9} />
+            <Globe aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
+            <span lang={lang === "en" ? "zh-Hans" : "en"}>{t.nav.languageName}</span>
           </button>
+        </div>
+        <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <BrandLink href={POWER_PELICAN_URL} label={t.nav.powerPelican} icon={POWER_PELICAN_MARK} />
           <a
             href={GITHUB_ORG_URL}
             className="inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-ink-2 sm:gap-2 sm:px-3.5"
@@ -134,7 +138,7 @@ export function Nav() {
             <GithubMark className="size-4 shrink-0" />
             <span className="sr-only sm:not-sr-only">{t.nav.github}</span>
             {stars !== undefined && (
-              <span className="site-nav-stars inline-flex items-center gap-1.5 border-s border-white/25 ps-2 font-mono text-xs font-medium tabular-nums" title={t.nav.organizationStars}>
+              <span className="site-nav-stars inline-flex items-center gap-1.5 border-s border-white/25 ps-2 font-mono text-xs font-medium tabular-nums max-[23rem]:sr-only" title={t.nav.organizationStars}>
                 <Star className="size-3 shrink-0 text-green" aria-hidden="true" />
                 <span className="sr-only">{t.nav.organizationStars} </span>
                 {new Intl.NumberFormat(lang).format(stars)}
