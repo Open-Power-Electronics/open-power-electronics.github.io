@@ -117,7 +117,7 @@ const en: Content = {
     parts: [
       { name: "Agent sidebar", body: "Show or hide chat with the top-left button. Your draft stays in place." },
       { name: "Message your Agent", body: "Ask about the circuit or request an edit." },
-      { name: "Design workspace", body: "Edit the circuit, PCB, 3D assembly or native KiCad 10 files." },
+      { name: "Design workspace", body: "Edit the schematic, PCB and 3D assembly directly in your original project files." },
       { name: "Properties", body: "Inspect or edit the selection." },
       { name: "Layout plugins", body: "Check PCB temperature, parasitics, EMC risks and power integrity." },
     ],
@@ -255,7 +255,7 @@ const zh: Content = {
       "在左侧与 Agent 对话，",
       "在右侧编辑原理图、",
       "PCB 布局、",
-      "整板装配和 KiCad 10 原生文件。",
+      "整板装配和原始工程文件。",
       "点击图中标记，",
       "了解各区域的用途。",
     ],
