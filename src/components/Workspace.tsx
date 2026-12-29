@@ -10,8 +10,8 @@ import { ChapterSection, Phrases, SectionHeader } from "./primitives.tsx"
  */
 const CALLOUTS = [
   { letter: "A", x: 13.2, y: 11, tip: "top-full left-0 mt-3.5" },
-  { letter: "B", x: 17.8, y: 90.2, tip: "bottom-full left-0 mb-3.5" },
-  { letter: "C", x: 65, y: 11, tip: "top-full left-1/2 mt-3.5 -translate-x-1/2" },
+  { letter: "B", x: 15.5, y: 90.2, tip: "bottom-full left-0 mb-3.5" },
+  { letter: "C", x: 62, y: 11, tip: "top-full left-1/2 mt-3.5 -translate-x-1/2" },
   { letter: "D", x: 91, y: 15.1, tip: "right-full top-0 mr-3.5" },
   { letter: "E", x: 73.8, y: 21, tip: "top-full right-0 mt-3.5" },
 ] as const

@@ -113,7 +113,7 @@ const en: Content = {
   workspace: {
     title: "Design alongside your Agent",
     lede: "Chat with your Agent on the left. On the right, switch between Schematic, Layout, Assembly and Source. Select a marker to explore the workspace.",
-    imageAlt: "OpenPE with the Agent sidebar on the left and transformer T1 selected in the EMC Flyback layout",
+    imageAlt: "EMC Flyback in OpenPE with the Agent sidebar on the left, the PCB in the center and properties for transformer T1 on the right",
     parts: [
       { name: "Agent sidebar", body: "Show or hide chat with the top-left button. Your draft stays in place." },
       { name: "Message your Agent", body: "Ask about the circuit or request an edit." },
@@ -259,7 +259,7 @@ const zh: Content = {
       "点击图中标记，",
       "了解各区域的用途。",
     ],
-    imageAlt: "OpenPE 左侧展开 Agent 对话，右侧在 EMC Flyback 布局中选中变压器 T1",
+    imageAlt: "OpenPE 中的 EMC Flyback 工程，左侧是 Agent 侧栏，中间是 PCB 布局，右侧显示变压器 T1 的属性",
     parts: [
       { name: "Agent 侧边栏", body: ["点击左上角的按钮", "收起或展开对话。", "草稿会保留。"] },
       { name: "给 Agent 发消息", body: ["询问电路原理，", "或提出修改请求。"] },

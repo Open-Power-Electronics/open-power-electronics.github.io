@@ -59,10 +59,9 @@ encode_clip() {
   local start=$2
   local end=$3
   local crop=$4
-  local poster_time=$5
+  local poster_time=${5:-}
   local mp4="$clips_dir/$name.mp4"
   local webm="$clips_dir/$name.webm"
-  local poster="$clips_dir/$name.jpg"
   local cw ch cx cy
   IFS=: read -r cw ch cx cy <<<"$crop"
   if [[ -z "$cw" || -z "$ch" || -z "$cx" || -z "$cy" ]]; then
@@ -88,11 +87,20 @@ encode_clip() {
     -an -vf "$vf" -c:v libvpx-vp9 -b:v 0 -crf 32 -deadline good -cpu-used 3 \
     -row-mt 1 -pix_fmt yuv420p "$webm"
 
-  ffmpeg -y -nostdin -hide_banner -loglevel error -ss "$poster_time" -i "$master" \
-    -vf "$vf" -frames:v 1 -q:v 2 -update 1 "$poster"
+  local outputs=("$mp4" "$webm")
+  if [[ -n "$poster_time" ]]; then
+    local poster="$clips_dir/$name.jpg"
+    ffmpeg -y -nostdin -hide_banner -loglevel error -ss "$poster_time" -i "$master" \
+      -vf "$vf" -frames:v 1 -q:v 2 -update 1 "$poster"
+    outputs+=("$poster")
+  fi
 
   local file dimensions
-  for file in "$mp4" "$webm" "$poster"; do
+  for file in "${outputs[@]}"; do
+    if [[ ! -s "$file" ]]; then
+      echo "missing or empty output: $file" >&2
+      exit 1
+    fi
     dimensions=$(video_dimensions "$file")
     if [[ "$dimensions" != "$cw,$ch" ]]; then
       echo "expected ${cw}x${ch} for $file, got $dimensions" >&2
@@ -108,8 +116,8 @@ encode_clip spice 36.6 44.9 1360:768:520:168 44.4
 encode_clip layout 45.7 65.8 1360:768:520:168 58.2
 encode_clip case 66.8 80.9 1360:768:520:168 79.8
 encode_clip thermal 86.666667 89.9 1264:720:568:192 89.4
-parasitics_still=93.5
-encode_clip parasitics 90.7 93.9 1264:720:568:192 "$parasitics_still"
+# Layout Parasitics uses the tighter WebP poster below.
+encode_clip parasitics 90.7 93.9 1264:720:568:192
 
 # Convert the master's BT.601 matrix to explicit HD video colour metadata.
 # Browsers can otherwise assume BT.709 for the film and BT.601 for the JPEG.
@@ -123,27 +131,9 @@ ffmpeg -y -nostdin -hide_banner -loglevel error -i "$film_dir/openpe-workflow-de
   -vf "scale=in_color_matrix=bt709:out_color_matrix=bt601:out_range=full,format=yuvj420p" \
   -frames:v 1 -q:v 1 -update 1 "$film_dir/openpe-workflow-demo.jpg"
 
-ffmpeg -y -nostdin -hide_banner -loglevel error -ss "$parasitics_still" -i "$master" -frames:v 1 \
+ffmpeg -y -nostdin -hide_banner -loglevel error -ss 93.5 -i "$master" -frames:v 1 \
   -vf "${web_scale},crop=1212:638:594:224" -c:v libwebp -quality 91 -compression_level 6 \
   "$film_dir/layout-parasitics.webp"
-
-names=(
-  spice
-  layout
-  case
-  thermal
-  parasitics
-)
-
-for name in "${names[@]}"; do
-  for ext in webm mp4 jpg; do
-    file="$clips_dir/$name.$ext"
-    if [[ ! -s "$file" ]]; then
-      echo "missing or empty output: $file" >&2
-      exit 1
-    fi
-  done
-done
 
 for asset in openpe-workflow-demo.mp4 openpe-workflow-demo.jpg layout-parasitics.webp; do
   if [[ ! -s "$film_dir/$asset" ]]; then
