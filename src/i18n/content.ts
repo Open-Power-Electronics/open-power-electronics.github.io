@@ -33,6 +33,17 @@ export type Content = {
     titleRole: string
     download: string
   }
+  downloadDialog: {
+    title: string
+    close: string
+    loading: string
+    unavailable: string
+    choose: string
+    debian: string
+    linuxRequirement: string
+    confirm: string
+    releases: string
+  }
   film: { title: string; caption: string; play: string }
   workspace: { title: string; lede: Prose; imageAlt: string; parts: readonly Term[] }
   workflow: { title: string; lede: Prose; steps: readonly Step[] }
@@ -63,13 +74,16 @@ export type Content = {
     skill: Term
     yours: { name: string; run: string; reset: string; output: string; ready: string }
   }
-  closing: { platformsLabel: string }
   team: {
     title: string
     lede: Prose
     core: string
     institutions: string
     schoolNames: Record<SchoolId, readonly [string, string]>
+  }
+  closing: {
+    platformsLabel: string
+    downloads: string
   }
   footer: {
     license: string
@@ -104,6 +118,17 @@ const en: Content = {
     titleDomain: "Power Electronics",
     titleRole: "Engineers",
     download: "Download",
+  },
+  downloadDialog: {
+    title: "Download OpenPE",
+    close: "Close",
+    loading: "Checking available installers…",
+    unavailable: "Couldn’t load installers.",
+    choose: "Choose an installer",
+    debian: "Debian",
+    linuxRequirement: "Requires glibc 2.41+",
+    confirm: "Confirm download",
+    releases: "GitHub Releases",
   },
   film: {
     title: "Watch the workflow",
@@ -194,9 +219,6 @@ const en: Content = {
       ready: "Run to count schematic components.",
     },
   },
-  closing: {
-    platformsLabel: "Runs on",
-  },
   team: {
     title: "The OpenPE team",
     lede: "OpenPE is developed by contributors from leading universities around the world.",
@@ -210,6 +232,10 @@ const en: Content = {
       eindhoven: ["Eindhoven University", "of Technology"],
       westlake: ["Westlake", "University"],
     },
+  },
+  closing: {
+    platformsLabel: "Runs on",
+    downloads: "Total downloads",
   },
   footer: {
     license: `${licenseId} · © 2026 OpenPE contributors`,
@@ -243,6 +269,17 @@ const zh: Content = {
     titleDomain: "电力电子",
     titleRole: "工程师的",
     download: "下载",
+  },
+  downloadDialog: {
+    title: "下载 OpenPE",
+    close: "关闭",
+    loading: "正在查找安装包…",
+    unavailable: "暂时无法获取安装包。",
+    choose: "选择安装包",
+    debian: "Debian",
+    linuxRequirement: "需要 glibc 2.41+",
+    confirm: "确认下载",
+    releases: "查看所有版本",
   },
   film: {
     title: "工作流演示",
@@ -349,9 +386,6 @@ const zh: Content = {
       ready: "点击运行，统计原理图中的元件数量。",
     },
   },
-  closing: {
-    platformsLabel: "支持系统",
-  },
   team: {
     title: "OpenPE 团队",
     lede: ["来自全球多所高校的贡献者", "共同开发了 OpenPE。"],
@@ -365,6 +399,10 @@ const zh: Content = {
       eindhoven: ["埃因霍温", "理工大学"],
       westlake: ["西湖", "大学"],
     },
+  },
+  closing: {
+    platformsLabel: "支持系统",
+    downloads: "累计下载",
   },
   footer: {
     license: `${licenseId} · © 2026 OpenPE 贡献者`,

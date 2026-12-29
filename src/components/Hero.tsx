@@ -1,9 +1,9 @@
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { Film } from "./Film.tsx"
-import { DownloadActions } from "./DownloadActions.tsx"
+import { DownloadActions, type DownloadProps } from "./DownloadActions.tsx"
 import { Wordmark } from "./primitives.tsx"
 
-export function Hero({ version }: { version?: string }) {
+export function Hero(downloadProps: DownloadProps) {
   const { lang, t } = useI18n()
   const workbench = <span className="hero-title-main">{t.hero.titleMain}</span>
   const audience = (
@@ -22,7 +22,7 @@ export function Hero({ version }: { version?: string }) {
           <h1 className="display hero-title rise" style={{ animationDelay: "0.12s" }}>
             {lang === "zh" ? <>{audience} {workbench}</> : <>{workbench} {audience}</>}
           </h1>
-          <DownloadActions version={version} />
+          <DownloadActions {...downloadProps} />
         </div>
         <div className="hero-film-stage">
           <Film />

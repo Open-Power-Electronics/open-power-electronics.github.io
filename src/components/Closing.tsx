@@ -1,11 +1,11 @@
+import { Download } from "lucide-react"
 import { PLATFORMS } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { closingCopy } from "@/i18n/content.ts"
-import { DownloadActions } from "./DownloadActions.tsx"
+import { DownloadActions, type DownloadProps } from "./DownloadActions.tsx"
 
-export function Closing({ version }: { version?: string }) {
-  const { t } = useI18n()
-  const c = t.closing
+export function Closing({ downloads, ...downloadProps }: DownloadProps & { downloads?: number }) {
+  const { t, lang } = useI18n()
   const { line1, power, between, engineer } = closingCopy
 
   return (
@@ -20,17 +20,25 @@ export function Closing({ version }: { version?: string }) {
           </span>
         </h2>
         <div data-reveal className="mt-7 max-w-full">
-          <DownloadActions version={version} />
+          <DownloadActions {...downloadProps} />
         </div>
-        <p data-reveal className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[12px] text-muted">
-          <span className="tracking-[0.06em] uppercase">{c.platformsLabel}</span>
-          {PLATFORMS.map((platform) => (
-            <span key={platform} className="flex items-center gap-3 text-ink-2">
-              <span aria-hidden="true" className="size-1 rounded-full bg-faint" />
-              {platform}
-            </span>
-          ))}
-        </p>
+        <div data-reveal className="release-details mt-6 flex max-w-full items-center overflow-x-auto whitespace-nowrap text-body">
+          <ul role="list" aria-label={t.closing.platformsLabel} className="flex items-baseline">
+            {PLATFORMS.map(({ name, arch }) => (
+              <li key={name} className="flex items-baseline gap-0.5 min-[22rem]:gap-1 min-[32rem]:gap-1.5">
+                <span className="font-medium text-ink-2">{name}</span>
+                <span className="font-mono text-[0.88em]">{arch}</span>
+              </li>
+            ))}
+          </ul>
+          {downloads !== undefined && (
+            <p className="flex items-center gap-1 border-s border-line-strong min-[32rem]:gap-2 min-[32rem]:text-xs">
+              <Download aria-hidden="true" className="size-3.5 min-[32rem]:hidden" />
+              <span className="max-[32rem]:sr-only">{t.closing.downloads}</span>
+              <span className="font-mono text-ink-2 tabular-nums">{new Intl.NumberFormat(lang).format(downloads)}</span>
+            </p>
+          )}
+        </div>
       </div>
     </section>
   )

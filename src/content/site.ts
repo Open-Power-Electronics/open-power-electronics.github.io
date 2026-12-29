@@ -4,7 +4,12 @@ export const POWER_PELICAN_MARK = `${POWER_PELICAN_URL}power-pelican.svg`
 export const OPENPE_REPO_URL = "https://github.com/Open-Power-Electronics/OpenPE"
 export const OPENPE_RELEASES_URL = `${OPENPE_REPO_URL}/releases`
 
-export const PLATFORMS = ["Windows x64", "macOS arm64", "Linux x64"] as const
+export const PLATFORMS = [
+  { name: "Windows", arch: "x64" },
+  { name: "macOS", arch: "arm64" },
+  { name: "Linux", arch: "x64" },
+] as const
+export type Platform = (typeof PLATFORMS)[number]
 
 export const FILM_ID = "film"
 

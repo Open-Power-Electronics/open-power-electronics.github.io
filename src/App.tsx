@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react"
 import { I18nProvider, useI18n } from "@/i18n/I18nContext.tsx"
 import type { Lang } from "@/i18n/content.ts"
-import { getLatestAppRelease } from "@/lib/github.ts"
+import { getAppReleaseStats, type AppReleaseStats } from "@/lib/github.ts"
 import { Agents } from "./components/Agents.tsx"
 import { Closing } from "./components/Closing.tsx"
+import { DownloadDialog } from "./components/DownloadDialog.tsx"
 import { Footer } from "./components/Footer.tsx"
 import { Hero } from "./components/Hero.tsx"
 import { Nav } from "./components/Nav.tsx"
@@ -109,16 +110,20 @@ function useScrollMotion() {
 
 function Page() {
   const { lang } = useI18n()
-  const [version, setVersion] = useState<string>()
+  const [release, setRelease] = useState<AppReleaseStats>()
+  const [downloadOpen, setDownloadOpen] = useState(false)
+  const downloadProps = { version: release?.version, onDownload: () => setDownloadOpen(true) }
   useReveal(lang)
   useScrollMotion()
 
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-    getLatestAppRelease(signal).then((tag) => {
-      if (!signal.aborted) setVersion(tag)
-    }).catch(() => { /* Download actions still open the release list. */ })
+    getAppReleaseStats(signal).then((stats) => {
+      if (!signal.aborted) setRelease(stats)
+    }).catch(() => {
+      if (!signal.aborted) setRelease({})
+    })
     return () => controller.abort()
   }, [])
 
@@ -126,15 +131,16 @@ function Page() {
     <>
       <Nav />
       <main>
-        <Hero version={version} />
+        <Hero {...downloadProps} />
         <Workspace />
         <Workflow />
         <Agents />
         <Plugins />
         <Team />
-        <Closing version={version} />
+        <Closing {...downloadProps} downloads={release?.downloads} />
       </main>
       <Footer />
+      {downloadOpen && <DownloadDialog release={release} onClose={() => setDownloadOpen(false)} />}
     </>
   )
 }

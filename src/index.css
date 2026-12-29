@@ -426,6 +426,10 @@
   line-height: 1;
 }
 
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
 .download-actions {
   --download-actions-gap: clamp(0.5rem, 1.45vw, 1rem);
   display: flex;
@@ -557,11 +561,25 @@ footer :focus-visible {
 }
 
 .closing-banner {
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
 }
 
 .closing-copy {
   container-type: inline-size;
+}
+
+.release-details {
+  --detail-gap: clamp(0.25rem, 6cqi - 0.75rem, 1.5rem);
+  font-size: clamp(0.6875rem, 3.25cqi, 0.8125rem);
+}
+
+.release-details,
+.release-details ul {
+  gap: var(--detail-gap);
+}
+
+.release-details p {
+  padding-inline-start: var(--detail-gap);
 }
 
 .closing-title {

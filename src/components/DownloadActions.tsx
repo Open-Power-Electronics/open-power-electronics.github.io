@@ -1,15 +1,19 @@
 import { Download } from "lucide-react"
-import { OPENPE_RELEASES_URL, OPENPE_REPO_URL } from "@/content/site.ts"
+import { OPENPE_REPO_URL } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { GithubMark } from "./primitives.tsx"
 
-export function DownloadActions({ version }: { version?: string }) {
+export type DownloadProps = { version?: string; onDownload: () => void }
+
+export function DownloadActions({ version, onDownload }: DownloadProps) {
   const { t } = useI18n()
 
   return (
     <div className="download-actions">
-      <a
-        href={version ? `${OPENPE_RELEASES_URL}/tag/${encodeURIComponent(version)}` : OPENPE_RELEASES_URL}
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={onDownload}
         className="download-button inline-flex min-h-12 min-w-0 items-center gap-[7px] rounded-full bg-green-hover px-4 text-[15px] font-semibold whitespace-nowrap text-on-green transition-shadow hover:shadow-sm motion-reduce:transition-none"
       >
         <Download className="size-[17px] shrink-0" aria-hidden="true" />
@@ -23,7 +27,7 @@ export function DownloadActions({ version }: { version?: string }) {
             {version}
           </span>
         )}
-      </a>
+      </button>
       <a
         href={OPENPE_REPO_URL}
         className="download-source group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-ink-2 underline-offset-4 transition-colors hover:text-green-deep motion-reduce:transition-none"
