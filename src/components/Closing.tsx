@@ -1,11 +1,10 @@
-import { Download } from "lucide-react"
 import { PLATFORMS } from "@/content/site.ts"
 import { useI18n } from "@/i18n/I18nContext.tsx"
 import { closingCopy } from "@/i18n/content.ts"
 import { DownloadActions, type DownloadProps } from "./DownloadActions.tsx"
 
-export function Closing({ downloads, ...downloadProps }: DownloadProps & { downloads?: number }) {
-  const { t, lang } = useI18n()
+export function Closing(downloadProps: DownloadProps) {
+  const { t } = useI18n()
   const { line1, power, between, engineer } = closingCopy
 
   return (
@@ -31,13 +30,6 @@ export function Closing({ downloads, ...downloadProps }: DownloadProps & { downl
               </li>
             ))}
           </ul>
-          {downloads !== undefined && (
-            <p className="flex items-center gap-1 border-s border-line-strong min-[32rem]:gap-2 min-[32rem]:text-xs">
-              <Download aria-hidden="true" className="size-3.5 min-[32rem]:hidden" />
-              <span className="max-[32rem]:sr-only">{t.closing.downloads}</span>
-              <span className="font-mono text-ink-2 tabular-nums">{new Intl.NumberFormat(lang).format(downloads)}</span>
-            </p>
-          )}
         </div>
       </div>
     </section>

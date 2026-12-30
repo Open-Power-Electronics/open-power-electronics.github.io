@@ -83,7 +83,6 @@ export type Content = {
   }
   closing: {
     platformsLabel: string
-    downloads: string
   }
   footer: {
     license: string
@@ -235,7 +234,6 @@ const en: Content = {
   },
   closing: {
     platformsLabel: "Runs on",
-    downloads: "Total downloads",
   },
   footer: {
     license: `${licenseId} · © 2026 OpenPE contributors`,
@@ -402,7 +400,6 @@ const zh: Content = {
   },
   closing: {
     platformsLabel: "支持系统",
-    downloads: "累计下载",
   },
   footer: {
     license: `${licenseId} · © 2026 OpenPE 贡献者`,

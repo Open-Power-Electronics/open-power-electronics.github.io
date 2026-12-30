@@ -28,10 +28,10 @@ test("legacy signals only select a known desktop architecture", async () => {
   assert.equal(await detectPlatform({ platform: "MacIntel", userAgent: "Macintosh; arm64", maxTouchPoints: 5 }), null)
 })
 
-test("offer only published packages from the newest desktop release and keep cumulative counts", async (t) => {
+test("offer only published packages from the newest desktop release", async (t) => {
   const release = (tag_name, published_at, ...names) => ({
     tag_name, published_at, draft: false,
-    assets: names.map((name) => ({ name, download_count: 2 })),
+    assets: names.map((name) => ({ name })),
   })
   const pages = [
     [release("solver-v3", "2026-03-01", "OpenPE-3.0.0-x64.exe"),
@@ -45,7 +45,6 @@ test("offer only published packages from the newest desktop release and keep cum
   }))
   const stats = await getAppReleaseStats(new AbortController().signal)
   assert.equal(stats.version, "v2.0.0")
-  assert.equal(stats.downloads, 8)
   assert.deepEqual(stats.installers.map((item) => item.platform.name), ["macOS", "Linux", "Linux"])
   assert.deepEqual(stats.installers.map((item) => item.name), [
     "OpenPE-2.0.0-arm64.dmg", "OpenPE-2.0.0.AppImage", "openpe_2.0.0_amd64.deb",

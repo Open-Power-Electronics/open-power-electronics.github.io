@@ -569,17 +569,11 @@ footer :focus-visible {
 }
 
 .release-details {
-  --detail-gap: clamp(0.25rem, 6cqi - 0.75rem, 1.5rem);
   font-size: clamp(0.6875rem, 3.25cqi, 0.8125rem);
 }
 
-.release-details,
 .release-details ul {
-  gap: var(--detail-gap);
-}
-
-.release-details p {
-  padding-inline-start: var(--detail-gap);
+  gap: clamp(0.25rem, 6cqi - 0.75rem, 1.5rem);
 }
 
 .closing-title {

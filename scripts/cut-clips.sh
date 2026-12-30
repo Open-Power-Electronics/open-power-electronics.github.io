@@ -43,11 +43,11 @@ video_dimensions() {
 master_size=$(video_dimensions "$master")
 IFS=, read -r master_width master_height <<< "$master_size"
 if [[ -z "$master_width" || -z "$master_height" ]] ||
-   (( master_width < 1920 || master_height < 1080 || master_width * 9 != master_height * 16 )); then
-  echo "expected a 16:9 promotional master of at least 1920x1080, got $master_size" >&2
+   (( master_width < 2560 || master_height < 1440 || master_width * 9 != master_height * 16 )); then
+  echo "expected a 16:9 promotional master of at least 2560x1440, got $master_size" >&2
   exit 1
 fi
-web_scale="scale=1920:1080:flags=lanczos"
+crop_scale="scale=1920:1080:flags=lanczos"
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 clips_dir="$root/public/media/clips"
@@ -77,7 +77,7 @@ encode_clip() {
     exit 1
   fi
 
-  local vf="${web_scale},crop=${crop}"
+  local vf="${crop_scale},crop=${crop}"
 
   ffmpeg -y -nostdin -hide_banner -loglevel error -i "$master" -ss "$start" -to "$end" \
     -an -vf "$vf" -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p \
@@ -122,7 +122,7 @@ encode_clip parasitics 90.7 93.9 1264:720:568:192
 # Convert the master's BT.601 matrix to explicit HD video colour metadata.
 # Browsers can otherwise assume BT.709 for the film and BT.601 for the JPEG.
 ffmpeg -y -nostdin -hide_banner -loglevel error -i "$master" -map 0:v:0 -map 0:a:0 \
-  -vf "${web_scale}:in_color_matrix=bt601:out_color_matrix=bt709" \
+  -vf "scale=2560:1440:flags=lanczos:in_color_matrix=bt601:out_color_matrix=bt709" \
   -colorspace bt709 -color_trc bt709 -color_primaries bt709 -color_range tv \
   -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -c:a copy \
   -movflags +faststart "$film_dir/openpe-workflow-demo.mp4"
@@ -132,7 +132,7 @@ ffmpeg -y -nostdin -hide_banner -loglevel error -i "$film_dir/openpe-workflow-de
   -frames:v 1 -q:v 1 -update 1 "$film_dir/openpe-workflow-demo.jpg"
 
 ffmpeg -y -nostdin -hide_banner -loglevel error -ss 93.5 -i "$master" -frames:v 1 \
-  -vf "${web_scale},crop=1212:638:594:224" -c:v libwebp -quality 91 -compression_level 6 \
+  -vf "${crop_scale},crop=1212:638:594:224" -c:v libwebp -quality 91 -compression_level 6 \
   "$film_dir/layout-parasitics.webp"
 
 for asset in openpe-workflow-demo.mp4 openpe-workflow-demo.jpg layout-parasitics.webp; do

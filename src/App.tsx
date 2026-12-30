@@ -137,7 +137,7 @@ function Page() {
         <Agents />
         <Plugins />
         <Team />
-        <Closing {...downloadProps} downloads={release?.downloads} />
+        <Closing {...downloadProps} />
       </main>
       <Footer />
       {downloadOpen && <DownloadDialog release={release} onClose={() => setDownloadOpen(false)} />}

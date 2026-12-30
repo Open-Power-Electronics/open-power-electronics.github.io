@@ -5,8 +5,6 @@ const organizationReposApi = `https://api.github.com/orgs${new URL(GITHUB_ORG_UR
 // Solver artifacts share the Releases tab. Desktop releases use v-prefixed version tags.
 const appVersionTag = /^v\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?(?:\+[a-zA-Z0-9.-]+)?$/
 
-const appInstaller = /^openpe[-_].*\.(?:exe|dmg|appimage|deb)$/i
-
 type Release = {
   draft?: unknown
   tag_name?: unknown
@@ -16,7 +14,6 @@ type Release = {
 
 export type AppReleaseStats = {
   version?: string
-  downloads?: number
   installers?: Installer[]
 }
 
@@ -48,19 +45,6 @@ function getInstallers(tag: string, assets: unknown): Installer[] {
   return installers
 }
 
-function countInstallerDownloads(assets: unknown): number | undefined {
-  if (!Array.isArray(assets)) return undefined
-  let total = 0
-  for (const asset of assets) {
-    if (typeof asset?.name !== "string") return undefined
-    if (!appInstaller.test(asset.name)) continue
-    const count = asset.download_count
-    if (!Number.isSafeInteger(count) || count < 0) return undefined
-    total += count
-  }
-  return total
-}
-
 async function requestGitHub(url: string, signal: AbortSignal) {
   const response = await fetch(url, { signal, headers: { Accept: "application/vnd.github+json" } })
   if (!response.ok) throw new Error(`GitHub request failed (${response.status})`)
@@ -89,7 +73,6 @@ export async function getAppReleaseStats(signal: AbortSignal): Promise<AppReleas
   let newestTag: string | undefined
   let installers: Installer[] = []
   let newestPublishedAt = -Infinity
-  let downloads: number | undefined = 0
 
   for (let page = 1; ; page++) {
     const response = await requestGitHub(`${repositoryApi}/releases?per_page=100&page=${page}`, signal)
@@ -103,10 +86,6 @@ export async function getAppReleaseStats(signal: AbortSignal): Promise<AppReleas
 
       const timestamp = Date.parse(publishedAt)
       if (!Number.isFinite(timestamp)) continue
-      if (downloads !== undefined) {
-        const count = countInstallerDownloads(release.assets)
-        downloads = count === undefined ? undefined : downloads + count
-      }
       if (timestamp > newestPublishedAt) {
         newestTag = tag
         installers = getInstallers(tag, release.assets)
@@ -115,7 +94,7 @@ export async function getAppReleaseStats(signal: AbortSignal): Promise<AppReleas
     }
 
     if (!response.headers.get("link")?.includes('rel="next"')) {
-      return { version: newestTag, installers, downloads: newestTag && Number.isSafeInteger(downloads) ? downloads : undefined }
+      return { version: newestTag, installers }
     }
   }
 }
